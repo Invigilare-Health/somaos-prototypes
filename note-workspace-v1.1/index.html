@@ -1,0 +1,507 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SomaOS | Clinical note prototype v1.1</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f9;color:#142034;font:13px system-ui,-apple-system,BlinkMacSystemFont,sans-serif}main{max-width:1120px;margin:auto;padding:10px 24px 40px}button,input,textarea{font:inherit}button{cursor:pointer;border:1px solid #d7dfe9;background:white;color:inherit;border-radius:5px;padding:7px 11px}button:hover{background:#f6f7f9}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #b71920;outline-offset:2px}.red{background:#b71920;color:white;border-color:#b71920}.red:hover{background:#99151b}.link{border:0;color:#b71920;padding:4px;background:transparent}.patient,.card{background:white;border:1px solid #d9e1eb;border-radius:8px;box-shadow:0 1px 2px #14203408}.patient{display:flex;align-items:center;padding:10px 13px;gap:10px}.avatar{background:#b71920;color:white;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-size:10px}.muted{color:#52647b;font-size:12px}.spacer{flex:1}.status{background:#246339;color:white;border-radius:5px;padding:3px 7px;font-size:10px}nav{display:flex;gap:5px;flex-wrap:wrap;border-bottom:1px solid #d9e1eb}nav button{border:0;background:transparent;border-radius:0;padding:10px 12px;font-size:12px;color:#405168}nav button.active{color:#b71920;border-bottom:2px solid #b71920}h1{font-size:15px;font-weight:600;margin:14px 0 9px}h2{font-size:14px;margin:0}h3{font-size:13px;margin:0 0 8px}p{margin:5px 0;line-height:1.5}.context{padding:9px 13px;margin-bottom:9px}.review{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 12px}.review button{text-align:left;padding:9px 12px}.review button span{display:block;margin-top:3px}.workspace{display:flex;align-items:flex-start;gap:12px}.note{flex:1;min-width:0}.toolbar{position:sticky;top:0;background:white;border-radius:8px 8px 0 0;z-index:3;display:flex;align-items:center;gap:8px;padding:12px 15px;border-bottom:1px solid #d9e1eb;box-shadow:0 2px 4px #14203408}.toolbar h2{margin-bottom:3px}.note-body{padding:0 18px 16px}.section{padding:12px 0;border-bottom:1px solid #e0e5ec;scroll-margin-top:76px}.section:last-child{border-bottom:0}.heading{display:flex;align-items:center;gap:8px;margin-bottom:6px}.heading h3{margin:0}.optional{font-size:11px;color:#637186}.editor{display:block;width:100%;border:1px solid transparent;border-radius:4px;padding:7px 8px;background:#fcfcfd;color:#142034;resize:none;line-height:1.55;min-height:38px;overflow:hidden}.editor:hover,.editor:focus{border-color:#d9e1eb;background:white}.editor::placeholder{color:#78869a}.row{display:flex;align-items:center;gap:8px}.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{font-size:12px;padding:5px 8px}.problem{margin-top:10px;border-left:2px solid #e0e5ec;padding-left:10px}.problem .row{margin-bottom:3px}.ref{width:290px;flex-shrink:0;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding:13px}.ref section{padding:12px 0;border-bottom:1px solid #e0e5ec}.ref section:last-child{border:0}.rosrow{display:grid;grid-template-columns:155px 1fr;align-items:start;gap:8px;margin:4px 0}.rosrow label{padding-top:8px}.snapshot{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.snapshot .card{padding:14px;margin-bottom:12px}.snapshot table{width:100%;border-collapse:collapse;font-size:12px}.snapshot td,.snapshot th{text-align:left;padding:6px;border-bottom:1px solid #dce3ec;vertical-align:top}.snapshot th{background:#f5f7f9;font-size:10px;color:#52647b}.attention{color:#984000;background:#fff9e9!important}.notice{padding:9px 12px;background:#fff9e9;border:1px solid #e9dcc3;border-radius:5px;margin:8px 0}.hidden,[hidden]{display:none!important}.footer{font-size:11px;color:#69768a;margin-top:12px}.jump{display:flex;flex-wrap:wrap;gap:12px;padding:8px 18px;border-bottom:1px solid #e0e5ec}.jump a{color:#b71920;font-size:11px}.reviewtext{white-space:pre-wrap;line-height:1.65}.primary{font-size:10px;color:#b71920}.danger{color:#b71920}.small{font-size:11px}.tag{background:#f1f4f7;padding:3px 6px;border-radius:4px;font-size:11px} @media(max-width:850px){main{padding:8px 12px}.ref{width:240px}.toolbar{flex-wrap:wrap}.snapshot{grid-template-columns:1fr}.rosrow{grid-template-columns:110px 1fr}}@media(max-width:620px){.workspace{display:block}.ref{width:100%;position:static;max-height:none}.review{grid-template-columns:1fr 1fr}.patient{flex-wrap:wrap}}
+
+/* v0.10: document-first layout */
+.context{padding:3px 13px;margin-bottom:8px}.toolbar{padding:7px 15px;gap:8px}.toolbar h2{margin:0}.note-title{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.note-state{font-size:13px;font-weight:700;line-height:1.4;padding:2px 8px;border-radius:4px;color:#854500;background:#fff1cc;border:1px solid #e9c879}.note-state.signed{color:#246339;background:#e9f5eb;border-color:#b7d8bf}.save-detail{font-size:11px;color:#52647b}.jump{padding:5px 18px}.section{padding:7px 0;scroll-margin-top:65px}.section .heading{margin-bottom:3px}.section .heading:only-child{margin-bottom:0}.section h3{margin-bottom:3px}.section .heading h3{margin:0}.editor{background:transparent;padding:3px 5px;min-height:26px;border:1px solid transparent;line-height:1.55}.editor:hover{background:#fafbfc;border-color:#e0e5ec}.editor:focus{background:white;border-color:#b9c4d2;outline:2px solid #b71920;outline-offset:1px}.editor:placeholder-shown:not(:focus){border-bottom-color:#e0e5ec}.problem{margin-top:8px}.note-body{padding-bottom:12px}.note-bottom{display:flex;justify-content:flex-end;padding:8px 18px 12px;border-top:1px solid #e0e5ec}.context .link{font-size:12px}.context-count{font-size:11px;color:#52647b;font-weight:400}
+
+.cc-label{display:inline-flex;align-items:center;background:#f3f5f8;border:1px solid #d5dde8;border-radius:5px;max-width:100%}.cc-label button{border:0;background:transparent;padding:5px 8px;text-align:left}.cc-label button+button{color:#52647b;font-size:16px;padding:2px 8px}.cc-list{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.cc-panel{margin-top:8px;padding:10px;border:1px solid #d9e1eb;border-radius:6px;background:#fff}.cc-panel input{width:100%;padding:8px;border:1px solid #d5dde8;border-radius:4px}.cc-results{max-height:175px;overflow:auto;margin-top:5px}.cc-results button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #edf0f4}.cc-original{display:flex;align-items:center;gap:8px;padding:3px 0}
+
+.cc-picker-row{display:flex;align-items:center;gap:8px}.cc-picker-row input{flex:1;min-width:0}.cc-check{display:flex;align-items:center;gap:10px;padding:6px 8px;cursor:pointer;border-radius:4px}.cc-check:hover,.cc-check:has(input:checked){background:#faf0f1}.cc-panel .cc-check input{appearance:auto;width:17px;height:17px;flex:none;margin:0;accent-color:#b71920}.cc-pending{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.cc-pending button{background:#fbecee;color:#a51c25;padding:4px 8px}.cc-picker-footer{display:flex;align-items:center;gap:8px;margin-top:10px;border-top:1px solid #d9e1eb;padding-top:9px}.cc-panel button:disabled{opacity:.5;cursor:default}.cc-panel label{font-weight:500}.cc-catalog{margin-top:12px}.cc-catalog input[type=search]{margin:5px 0}.cc-results{max-height:190px;overflow:auto}
+
+/* v0.10 Clinical Review */
+.review button.ref-active,.ref-tabs button.ref-active{border-color:#b71920;background:#fdf3f3;color:#a51c25}.verified{color:#246339;font-size:12px;font-weight:600}.ref-tabs{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}.ref-tabs button{font-size:11px;padding:5px 7px}.ref section p{padding:6px 0;border-bottom:1px solid #edf0f4}.ref section button{margin-top:8px}.ref{overflow-y:auto;overscroll-behavior:contain;overflow-anchor:none}.ref section h3{font-size:14px}
+.future-tools{display:flex;gap:5px;flex-wrap:wrap;align-items:center}.future-tool{font-size:11px;color:#52647c;padding:4px 7px;background:white}.future-tool[disabled]{cursor:default;opacity:.8}.toolbar{flex-wrap:wrap}.toolbar .future-tool{font-size:inherit;padding:7px 11px}.future-note{font-size:11px;color:#64748b;margin:4px 0}.note-bottom{display:flex;justify-content:flex-end;gap:8px}.heading .future-tools{margin-left:auto}
+.ros-tools{flex-wrap:wrap;margin:4px 0 8px}.ros-tools .link:disabled{color:#929aa6;cursor:default}.ros-picker{border:1px solid #d9e1eb;border-radius:6px;padding:12px;margin:8px 0 12px;background:#fff}.ros-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px;margin:8px 0 12px}.ros-options label{display:flex;align-items:center;gap:8px;padding:5px 3px;cursor:pointer}.ros-options input{appearance:none;width:17px;height:17px;border:1px solid #9199a5;border-radius:2px;flex-shrink:0;display:grid;place-content:center;margin:0;background:white}.ros-options input:checked{background:#b71920;border-color:#b71920}.ros-options input:checked::after{content:"";width:8px;height:4px;border-left:2px solid white;border-bottom:2px solid white;transform:rotate(-45deg) translateY(-1px)}.rosrow label{font-weight:500}.ros-picker button:disabled{opacity:.5;cursor:default}@media(max-width:620px){.ros-options{grid-template-columns:1fr}}.problem{border-left:0;padding:10px 0 0;border-top:1px solid #e0e5ec}.problem .editor{margin-left:24px;width:calc(100% - 24px)}.plan-head{flex-wrap:wrap}.drag-handle{cursor:grab;color:#8290a2;padding:3px;font-size:18px}.plan-actions{position:relative}.plan-actions summary{cursor:pointer;list-style:none;padding:4px 9px;font-size:18px;color:#52647b;border-radius:4px}.plan-actions summary::-webkit-details-marker{display:none}.plan-menu{position:absolute;right:0;top:100%;z-index:4;min-width:180px;background:white;border:1px solid #d9e1eb;border-radius:5px;box-shadow:0 3px 10px #14203422;padding:4px}.plan-menu button{display:block;width:100%;text-align:left;border:0}.plan-menu button:disabled{opacity:.4}.problem .primary{background:#fbecee;padding:2px 6px;border-radius:4px}.problem.drag-over{border-top:2px solid #b71920}.dx-result{display:flex;width:100%;text-align:left;margin-bottom:4px;gap:8px}.dx-result[aria-pressed=true]{background:#fdf3f3;border-color:#b71920}#addLongitudinal{accent-color:#b71920;width:17px;height:17px}dialog{border:1px solid #d9e1eb;border-radius:10px;padding:22px;width:min(520px,calc(100% - 32px));color:#17243a;box-shadow:0 12px 50px #0003}dialog::backdrop{background:#17243a66}dialog h2{margin:0 0 8px}.sign-warnings{background:#fff8e8;border:1px solid #e9c879;border-radius:6px;padding:12px;color:#854500}.sign-warnings ul{padding-left:20px;margin:8px 0}.sign-block{color:#a51c25}.signature-box{background:#edf7ef;border:1px solid #b7d8bf;border-radius:6px;padding:12px;color:#246339;margin-top:16px}.back-edit{display:inline-flex;align-items:center;gap:5px;background:#fff;color:#b71920;border:1px solid #d5dde8;font-weight:500;white-space:nowrap}.back-edit:hover{background:#fff5f5;border-color:#b71920}.back-edit span{font-size:14px;line-height:1}.back-edit[hidden]{display:none}
+/* v0.13.1 — visual refinement */
+.editor,.editor:placeholder-shown:not(:focus){border:1px solid #d5dde8;background:#fff;padding:5px 7px}
+.editor:hover{border-color:#b9c4d2;background:#fff}
+.editor:focus,.editor:focus-visible{border-color:#8798af;outline:1px solid #8798af;outline-offset:0;background:#fff}
+#history .included-history-group{margin:5px 0!important}
+#history .included-history-row{padding:1px 0!important}
+#history .included-history-row .link{padding:2px 4px}
+.soap-group{padding:10px 0 5px}
+.soap-group>h3{font-size:14px;font-weight:600;color:#142034;border-bottom:1px solid #d9e1eb;padding-bottom:5px;margin:0 0 12px}
+.soap-subsection{margin:0 0 12px}
+.soap-subsection h4{font-size:13px;font-weight:500;color:#b71920;margin:0 0 5px}
+.soap-group .reviewtext{line-height:1.55;overflow-wrap:anywhere}
+.soap-diagnosis{margin-bottom:10px}.soap-diagnosis .primary{margin-left:6px;background:#fbecee;padding:2px 5px;border-radius:3px}
+.cc-picker-row{margin-top:7px}.cc-panel input:not([type=checkbox]):focus-visible{border-color:#8798af;outline:1px solid #8798af;outline-offset:1px}.cc-panel input[type=checkbox]:focus-visible{outline:2px solid #8798af;outline-offset:2px}.cc-label button:first-child{overflow-wrap:anywhere;min-width:0}.cc-picker-footer .muted{flex:1}
+
+.narrative-editor{min-height:38px;white-space:pre-wrap;overflow-wrap:anywhere;resize:none;height:auto!important;outline:none;cursor:text}.narrative-editor:focus{border-color:#9aa8b9;outline:1px solid #b8c3d0;outline-offset:0}.narrative-editor:empty:before{content:attr(data-placeholder);color:#78869a;pointer-events:none}.narrative-editor#hpiText{min-height:64px}.narrative-editor ul,.narrative-editor ol,.reviewtext ul,.reviewtext ol,.rich-summary ul,.rich-summary ol{padding-left:24px;margin:4px 0}.narrative-editor p,.reviewtext p{margin:4px 0}.rich-summary{white-space:pre-wrap;margin:5px 0;line-height:1.5}#formatBar{position:fixed;z-index:20;display:flex;gap:2px;padding:4px;background:white;border:1px solid #cbd5e1;border-radius:6px;box-shadow:0 3px 12px #14203420;max-width:calc(100vw - 10px)}#formatBar button{padding:4px 8px;border:0;min-width:28px;font-size:12px}#formatBar button[aria-pressed=true]{background:#fbecee;color:#b71920}#formatBar button[data-format=bold]{font-weight:bold}#formatBar button[data-format=italic]{font-style:italic}#formatBar button[data-format=underline]{text-decoration:underline}
+
+.note-sticky{position:sticky;top:0;z-index:3;background:white;border-radius:8px 8px 0 0}
+.note-sticky .toolbar{position:relative;top:auto;z-index:auto}
+.jump[hidden]{display:none!important}.jump{background:white;gap:4px 8px;padding:4px 15px;align-items:center}
+.jump a{color:#475569;text-decoration:none;padding:5px 7px 4px;border-bottom:2px solid transparent;border-radius:3px 3px 0 0;white-space:nowrap}
+.jump a[aria-current="location"]{color:#b71920;background:#fbecee;border-bottom-color:#b71920;font-weight:600}
+.jump a:hover{color:#b71920;background:#faf0f1}
+.selection-status{margin-left:auto;color:#247747;font-size:11px;font-weight:500;white-space:nowrap}
+.section label[for="historyNarrative"]{display:block;margin-bottom:7px}
+.section .heading+.narrative-editor{margin-top:6px}
+.ref-add-problems{margin-top:8px;text-align:left;white-space:normal}
+
+/* v0.13.4: hierarchy in the editable note only; preserve clinician formatting. */
+.section .heading h3{font-size:14px;font-weight:650}
+#ros .heading:not(:only-child),#exam .heading:not(:only-child),#history .heading:not(:only-child){margin-bottom:9px}
+#ros .rich-summary,#exam .rich-summary{padding-left:12px;font-size:12px;line-height:1.6;margin:4px 0}
+#ros .finding-label,#exam .finding-label,#history .history-label,.plan-head .diagnosis-label{font-size:12px;font-weight:600}
+#history .reviewtext{padding-left:12px;font-size:12px;line-height:1.6}
+#history .included-history-group{padding-left:12px}
+#history .included-history-row{font-size:12px}
+#ros .rosrow label,#exam .rosrow label{font-size:12px;font-weight:600}
+/* v1.1 — reference actions and longitudinal vitals */
+.ref{width:355px;padding:13px}
+.ref .ref-heading{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:7px}
+.ref .ref-heading h3{margin:0}
+.ref .ref-heading button{margin:0;white-space:nowrap;font-size:11px;padding:5px 8px;color:#a51c25;border-color:#d5dde8}
+.ref .ref-heading button:hover{background:#fdf3f3;border-color:#b71920}
+.ref .ref-divider{margin:9px 0;border-top:1px solid #e0e5ec}
+.ref .unit-line{display:flex;align-items:center;gap:5px;justify-content:space-between;margin:8px 0 5px}
+.ref .unit-line label{font-size:11px;color:#52647b}
+select{font:inherit;border:1px solid #d5dde8;background:white;color:inherit;border-radius:4px;padding:5px 6px}
+select:focus-visible{outline:2px solid #8798af;outline-offset:2px}
+.vital-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}
+.vital-table th{text-align:left;font-size:10px;font-weight:600;color:#52647b;background:#f5f7f9;vertical-align:bottom}
+.vital-table th,.vital-table td{padding:7px 3px;border-bottom:1px solid #e0e5ec;vertical-align:top;overflow-wrap:anywhere}
+.vital-table th:first-child{width:27%}.vital-table th:last-child{width:42px;text-align:right}
+.vital-table td:first-child{font-weight:500}.vital-table td:last-child{text-align:right}
+.vital-table .unit-alt,.trend-table .unit-alt{display:block;font-size:10px;color:#52647b;line-height:1.45;margin-top:1px}
+.ref .trend-link{margin:0;padding:3px 0;border:0;font-size:10px;text-decoration:underline;background:transparent;color:#a51c25}
+.ref .trend-link:hover{background:#fdf3f3}
+.ref .data-note{padding:0;border:0;margin:8px 0 0;color:#52647b;font-size:11px}
+.ref .ref-feedback{font-size:11px;color:#246339;background:#edf7ef;border:1px solid #b7d8bf;border-radius:4px;padding:8px;margin:7px 0}
+#chartDialog{width:min(760px,calc(100% - 28px));max-height:calc(100dvh - 32px);padding:0;overflow:auto}
+#chartDialog .dialog-header{padding:18px 20px 13px;border-bottom:1px solid #d9e1eb;position:sticky;top:0;background:white;z-index:3}
+#chartDialog .dialog-header h2{margin:0 0 5px;font-size:16px}
+#chartDialog .dialog-body{padding:14px 20px}
+#chartDialog .dialog-footer{padding:12px 20px;border-top:1px solid #d9e1eb;background:white;position:sticky;bottom:0;z-index:3;display:flex;align-items:center;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#chartDialog .dialog-header p{margin:3px 0}
+#chartDialog .field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+#chartDialog label.field{display:flex;flex-direction:column;gap:4px;min-width:0;font-weight:500}
+#chartDialog .field input,#chartDialog .field select{min-width:0;width:100%;border:1px solid #cbd5e1;border-radius:4px;background:white;padding:8px}
+#chartDialog .chart-row{display:grid;grid-template-columns:minmax(110px,1fr) minmax(130px,1.4fr) minmax(90px,.8fr) auto;gap:9px;align-items:end;border-bottom:1px solid #e0e5ec;padding:10px 0}
+#chartDialog .chart-row.two{grid-template-columns:minmax(130px,1fr) minmax(130px,1.4fr) auto}
+#chartDialog .chart-row button{color:#a51c25;align-self:end;background:white;border-color:#d5dde8;padding:8px}
+#chartDialog .chart-row button:hover{background:#fdf3f3}
+#chartDialog .chart-row .field{font-size:11px;color:#405168}
+#chartDialog .chart-row .field input,#chartDialog .chart-row .field select{font-size:13px;color:#142034}
+#chartDialog .form-error{color:#a51c25;font-size:12px}
+#chartDialog .trend-graph{width:100%;height:auto;display:block;border:1px solid #e0e5ec;border-radius:6px;background:#fff}
+#chartDialog .trend-table{width:100%;border-collapse:collapse;margin-top:12px}
+#chartDialog .trend-table th,#chartDialog .trend-table td{text-align:left;padding:8px;border-bottom:1px solid #e0e5ec}
+#chartDialog .trend-table th{background:#f5f7f9;color:#52647b;font-size:11px}
+#chartDialog .legend{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:12px;margin:9px 0}
+#chartDialog .legend i{display:inline-block;width:13px;height:3px;margin-right:5px;vertical-align:middle}
+#chartDialog .overview-section{border-bottom:1px solid #e0e5ec;padding:10px 0}
+#chartDialog .overview-section:last-child{border:0}
+#chartDialog .overview-section p{margin:3px 0}
+@media(max-width:850px){.ref{width:315px}}
+@media(max-width:680px){.workspace{display:block}.ref{width:100%;position:static;max-height:none;margin-top:12px}.ref .vital-table{table-layout:auto}.ref .vital-table th:first-child{width:25%}#chartDialog .chart-row,#chartDialog .chart-row.two{grid-template-columns:1fr;gap:6px}#chartDialog .chart-row button{justify-self:start}#chartDialog .field-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:400px){#chartDialog .dialog-body,#chartDialog .dialog-header,#chartDialog .dialog-footer{padding-left:12px;padding-right:12px}}
+@media(max-width:680px){.workspace{display:flex;flex-direction:column;align-items:stretch}.workspace .ref{order:-1;margin:0 0 12px}.workspace .note{width:100%}}
+
+</style><main><header class="patient"><div class="avatar">ES</div><div><strong>Eleanor Synthetic-Bennett</strong><div class="muted">68 years · Female · DOB 05/14/1958 · RUR-10000032</div></div><div class="spacer"></div><span class="status" id="encounterStatus">In progress</span><button id="closeEncounter" hidden>Close encounter</button><span>Encounter · Dec 2, 2026</span></header><nav id="topnav"><button data-view="note" class="active">Documentation</button><button data-ref="Orders">Orders</button><button data-ref="Results">Results</button><button data-open-overview>Patient Overview</button></nav><nav id="subnav"><button data-ref="Medications">Medications</button><button data-ref="Allergies">Allergies</button><button data-ref="Vitals">Vitals</button><button data-ref="Problems">Problems</button><button data-ref="History">Clinical history</button><button data-ref="Screenings">Screenings</button><button data-ref="Consents">Consents</button><button data-ref="Notes">Notes</button><button data-ref="Documents">Documents</button></nav><div id="doc"><h1>Documentation</h1><div class="card context"><div class="row"><strong>Scheduling notes</strong><span class="context-count">1 note</span><div class="spacer"></div><button class="link" id="contextToggle" aria-expanded="false">Expand</button></div><p id="scheduling" class="muted" hidden>Need to check proof of income when she arrives. She just lost her job and insurance.</p></div><div class="row"><h3 style="margin:0">Clinical Review</h3><div class="spacer"></div><span class="muted small">Encounter review status</span></div><div class="review" id="review"></div><div class="workspace"><article class="card note"><div class="note-sticky"><div class="toolbar"><div class="note-title"><h2>Clinical note</h2><span class="note-state" id="noteState">Draft</span><span class="save-detail" id="saveStatus" role="status">Saving…</span><button class="link" id="retrySave" hidden>Retry</button></div><div class="spacer"></div><button class="future-tool" id="ambient" title="Future capability: encounter-wide ambient AI" disabled>Ambient AI · Future</button><button id="refToggle" aria-expanded="false">Chart reference</button><button class="back-edit" id="returnEdit" hidden><span aria-hidden="true">←</span> Back to editing</button><button id="preview">Preview note</button></div><div class="jump" aria-label="Clinical note sections"><a href="#complaintSection">Chief complaints</a><a href="#hpi">HPI</a><a href="#history">Relevant history</a><a href="#ros">ROS</a><a href="#exam">Examination</a><a href="#ap">Assessment and plan</a></div></div><div id="editArea"><div class="note-body"><section class="section" id="complaintSection"><div class="heading"><h3>Chief complaints</h3><div class="spacer"></div><button class="link" id="ccHistory" aria-expanded="false">Original complaints (2)</button></div><div class="cc-list" id="ccLabels"></div><div id="ccEditor" class="cc-panel" hidden></div><div id="ccOriginal" class="cc-panel" hidden></div></section><section class="section" id="hpi"><div class="heading"><h3>History of present illness</h3><div class="future-tools"><button class="future-tool" disabled title="Future capability: verbatim dictation">Dictate</button></div></div><textarea class="editor" id="hpiText" aria-label="History of present illness" rows="2" placeholder="Begin documenting the patient's history of present illness…"></textarea></section><section class="section" id="history"></section><section class="section" id="ros"></section><section class="section" id="exam"></section><section class="section" id="ap"><div class="heading"><h3>Assessment and plan</h3><div class="spacer"></div><button class="future-tool" disabled title="Future direct dictation">Dictate</button></div><div class="row" style="flex-wrap:wrap"><button class="link" id="existingDx">+ Add existing problems</button><button class="link" id="newDx">+ Add new diagnosis</button></div><div id="problemChoices" class="ros-picker" hidden></div><div id="dxForm" class="ros-picker" hidden><label for="dxInput"><strong>Search diagnoses</strong></label><input id="dxInput" placeholder="Diagnosis name or ICD-10 code…" style="display:block;width:100%;padding:7px;margin:8px 0;border:1px solid #d9e1eb;border-radius:4px"><div id="dxResults"></div><label class="cc-check"><input type="checkbox" id="addLongitudinal"> Also add to patient's Problem List</label><div class="muted" id="dxHint">Encounter only.</div><div class="row" style="margin-top:8px"><div class="spacer"></div><button id="cancelDx">Cancel</button><button class="red" id="addDx" disabled>Add diagnosis</button></div></div><div id="plans"></div></section></div><div class="note-bottom"><button class="red" id="signBottom">Review and sign</button></div></div><div id="reviewArea" class="note-body" hidden></div></article><aside class="card ref" id="reference" hidden></aside></div><p class="footer">Design prototype v1.1 · Synthetic data only — do not enter real patient information · Local browser storage · No SomaOS connection · Signing is simulated. <a id="catalogDemo" href="?catalog=off">Test without clinic list</a> · <button class="link" id="loadSample">Load sample documentation</button> · <button class="link" id="reset">Reset prototype</button></p></div></main><dialog id="signDialog" aria-labelledby="dialogTitle"></dialog><dialog id="chartDialog" aria-labelledby="chartDialogTitle"></dialog><script>
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const problems=['Pain in right shoulder','Gastro-esophageal reflux disease without esophagitis','Hyperlipidemia, unspecified','Type 2 diabetes mellitus without complications','Essential (primary) hypertension'];const systems=['Constitutional','Eyes','ENT','Cardiovascular','Respiratory','Gastrointestinal','Genitourinary','Musculoskeletal','Skin','Neurological','Psychiatric','Endocrine','Hematologic / Lymphatic','Allergic / Immunologic'];const examAreas=['General appearance','Head','Eyes','Ear, nose and throat','Neck','Cardiovascular','Respiratory','Abdomen','Musculoskeletal','Skin','Neurological','Psychiatric','Lymphatic','Genitourinary'];const seed=()=>({complaints:['Been having severe headaches','Chest pain'],hpi:'',history:'',includedHistory:[],exam:{},examFavorites:['General appearance','Cardiovascular','Respiratory','Abdomen'],examVisible:[],ros:{},favorites:['Constitutional','Cardiovascular','Respiratory','Neurological'],visible:[],plans:[],addedProblems:[],review:{},signed:false,closed:false,signature:null,chart:chartSeed(),unitPreference:'both'});const key='soma-note-prototype-v11';let d=seed(),storageOK=true;try{const saved=localStorage.getItem(key);if(saved)d={...d,...JSON.parse(saved)}}catch(e){storageOK=false}let expanded={history:false,ros:false,exam:false},rosPicker="",rosPending=[],examPicker="",examPending=[],mode=d.signed?'signed':'edit';const data={Vitals:['Current encounter · Dec 2, 2026 — recorded at intake','BP 146/88 mmHg','Heart rate 78 bpm','Respiratory rate 16/min','Temperature 98.2 °F','SpO₂ 98%','Weight 168 lb · Height 5 ft 4 in · BMI 28.8','Prior encounter · Nov 30: BP 120/80 mmHg; HR 72 bpm; temperature 98.6 °F; RR 16/min; SpO₂ 98%; BMI 24.1.'],Medications:['Acetaminophen 500 mg · 2 tablets every 6 hours as needed','Omeprazole 20 mg daily before breakfast','Atorvastatin 20 mg at bedtime','Metformin 500 mg twice daily with meals','Lisinopril 10 mg daily'],Allergies:['Shellfish — anaphylaxis (severe)','Latex — contact dermatitis (mild)','Penicillin — hives (moderate)'],Problems:problems,History:['Past medical: hyperlipidemia; type 2 diabetes; childhood asthma','Surgical: appendectomy; cholecystectomy','Family: mother — type 2 diabetes; father — heart disease; sister — breast cancer','Social: former tobacco use; social alcohol use'],Screenings:['Prior encounter: AUDIT-C 4; GAD-2 4; PHQ-9 8; PHQ-2 3.'],Immunizations:['Influenza; COVID-19']};function persist(){try{localStorage.setItem(key,JSON.stringify(d));storageOK=true}catch(e){storageOK=false} $('noteState').textContent=d.signed?'Signed':'Draft';$('noteState').classList.toggle('signed',d.signed);$('saveStatus').textContent=!storageOK?'Unable to save':d.signed?'Signed · saved locally':'All changes saved';$('retrySave').hidden=storageOK;updateEncounter();updateComplaintStatus();return storageOK;}function richHTML(value){const v=String(value||'');return v.startsWith('\u001eRICH:')?cleanHTML(v.slice(6)):esc(v).replace(/\n/g,'<br>')}
+function cleanHTML(html){const t=document.createElement('template');t.innerHTML=html;const out=document.createElement('div');const allowed=new Set(['B','STRONG','I','EM','U','UL','OL','LI','DIV','P','BR']);function walk(n,dest){if(n.nodeType===3){dest.append(document.createTextNode(n.data));return}if(n.nodeType!==1||['SCRIPT','STYLE','IFRAME','OBJECT','SVG','MATH'].includes(n.tagName))return;let next=dest;if(allowed.has(n.tagName)){next=document.createElement(n.tagName.toLowerCase());dest.append(next)}else if(n.tagName==='SPAN'){const st=n.style;for(const tag of [(/bold|[6-9]00/.test(st.fontWeight)?'b':''),(st.fontStyle==='italic'?'i':''),(st.textDecoration.includes('underline')?'u':'')].filter(Boolean)){const e=document.createElement(tag);next.append(e);next=e}}for(const c of n.childNodes)walk(c,next)}for(const n of t.content.childNodes)walk(n,out);return out.innerHTML}
+function richText(v){const x=document.createElement('div');x.innerHTML=richHTML(v);return x.textContent.trim()}
+function richValue(el){const html=cleanHTML(el.innerHTML);return richText('\u001eRICH:'+html)?'\u001eRICH:'+html:''}
+function hideDetachedToolbar(){queueMicrotask(()=>{const bar=$('formatBar');if(bar?.editor&&!bar.editor.isConnected){bar.hidden=true;bar.editor=null}})}
+function grow(el){/* contenteditable expands naturally */}
+function formatBar(){let bar=$('formatBar');if(bar)return bar;bar=document.createElement('div');bar.id='formatBar';bar.hidden=true;bar.setAttribute('role','toolbar');bar.setAttribute('aria-label','Narrative formatting');const commands=[['bold','B','Bold (Ctrl/Cmd+B)'],['italic','I','Italic (Ctrl/Cmd+I)'],['underline','U','Underline (Ctrl/Cmd+U)'],['insertUnorderedList','• List','Bulleted list'],['insertOrderedList','1. List','Numbered list'],['undo','↶','Undo (Ctrl/Cmd+Z)'],['redo','↷','Redo (Ctrl/Cmd+Shift+Z)'],['removeFormat','Tx','Clear formatting']];for(const [cmd,label,title] of commands){const b=document.createElement('button');b.type='button';b.dataset.format=cmd;b.textContent=label;b.title=title;b.setAttribute('aria-label',title);b.addEventListener('mousedown',e=>e.preventDefault());b.addEventListener('click',()=>{const el=bar.editor;if(!el?.isConnected)return;el.focus();document.execCommand('styleWithCSS',false,false);document.execCommand(cmd,false,null);el.dispatchEvent(new Event('input',{bubbles:true}));positionBar();});bar.append(b)}document.body.append(bar);document.addEventListener('focusin',e=>{if(!e.target.closest('.narrative-editor,#formatBar')){bar.hidden=true;bar.editor=null}});document.addEventListener('pointerdown',e=>{if(!e.target.closest('.narrative-editor,#formatBar')){bar.hidden=true;bar.editor=null}});document.addEventListener('selectionchange',()=>{if(!bar.hidden)positionBar()});window.addEventListener('scroll',positionBar,true);window.addEventListener('resize',positionBar);return bar}
+function positionBar(){const bar=$('formatBar');if(!bar||bar.hidden)return;const el=bar.editor;if(!el?.isConnected||!el.getClientRects().length){bar.hidden=true;return}const r=el.getBoundingClientRect(),h=bar.offsetHeight,w=bar.offsetWidth;const sticky=document.querySelector('.note-sticky').getBoundingClientRect().bottom;let y=r.top-h-5;if(y<Math.max(0,sticky))y=r.bottom+5;if(y+h>innerHeight||r.bottom<sticky||r.top>innerHeight){bar.style.visibility='hidden';return}bar.style.visibility='visible';bar.style.top=y+'px';bar.style.left=Math.max(5,Math.min(r.left,innerWidth-w-5))+'px';for(const b of bar.querySelectorAll('button')){if(['bold','italic','underline','insertUnorderedList','insertOrderedList'].includes(b.dataset.format))b.setAttribute('aria-pressed',String(document.queryCommandState(b.dataset.format)))}}
+function bind(el,fn){const ed=document.createElement('div');for(const a of el.attributes)if(!['rows','class','placeholder'].includes(a.name))ed.setAttribute(a.name,a.value);ed.className='editor narrative-editor';ed.contentEditable='true';ed.setAttribute('role','textbox');ed.setAttribute('aria-multiline','true');ed.dataset.placeholder=el.placeholder;ed.setAttribute('aria-label',el.getAttribute('aria-label')||el.closest('.rosrow')?.querySelector('label')?.textContent||'Additional narrative');ed.innerHTML=richHTML(el.value);el.replaceWith(ed);ed.addEventListener('input',()=>{fn(richValue(ed));persist();positionBar()});ed.addEventListener('focus',()=>{const bar=formatBar();bar.editor=ed;bar.hidden=false;positionBar()});ed.addEventListener('blur',()=>{setTimeout(()=>{const bar=$('formatBar');if(bar?.editor===ed&&!bar.contains(document.activeElement)&&document.activeElement!==ed){bar.hidden=true;bar.editor=null}},0)});ed.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&['b','i','u'].includes(e.key.toLowerCase())){e.preventDefault();document.execCommand('styleWithCSS',false,false);document.execCommand({b:'bold',i:'italic',u:'underline'}[e.key.toLowerCase()]);ed.dispatchEvent(new Event('input',{bubbles:true}))}if(e.key==='Escape'){const bar=$('formatBar');if(bar)bar.hidden=true}});ed.addEventListener('paste',e=>{e.preventDefault();const html=e.clipboardData.getData('text/html');if(html)document.execCommand('insertHTML',false,cleanHTML(html));else document.execCommand('insertText',false,e.clipboardData.getData('text/plain'));ed.dispatchEvent(new Event('input',{bubbles:true}))})}
+$('hpiText').value=d.hpi;bind($('hpiText'),v=>d.hpi=v);
+
+const originalComplaints=Object.freeze(['Been having severe headaches','Chest pain']);
+const configuredCatalog=['Abdominal pain','Back pain','Chest pain','Cough','Diabetes follow-up','Dizziness','Fatigue','Fever','Headache','Hypertension follow-up','Medication refill','Shortness of breath','Shoulder pain','Sore throat','Wellness visit'];
+const complaintCatalog=new URLSearchParams(location.search).get('catalog')==='off'?[]:configuredCatalog;
+let ccEditing=null,ccOpen=false;
+function ccDuplicate(value){return d.complaints.some((c,i)=>i!==ccEditing&&c.toLowerCase()===value.toLowerCase())}
+function renderComplaints(){
+ $('ccLabels').innerHTML=d.complaints.map((c,i)=>`<span class="cc-label"><button data-cc-edit="${i}" title="Edit complaint" aria-label="Edit ${esc(c)}">${esc(c)}</button><button data-cc-remove="${i}" aria-label="Remove ${esc(c)}" title="Remove from encounter note">×</button></span>`).join('')+'<button class="link" id="ccAdd">+ Add chief complaints</button>';
+ $('ccOriginal').innerHTML='<strong>Originally recorded at scheduling</strong><p class="muted">Read-only · Original scheduling record</p>'+originalComplaints.map((c,i)=>`<div class="cc-original"><span>${esc(c)}</span><span class="spacer"></span>${d.complaints.includes(c)?'<span class="muted">Included</span>':`<button class="link" data-cc-restore="${i}">Restore</button>`}</div>`).join('');
+}
+function closeComplaint(){ccOpen=false;ccEditing=null;$('ccEditor').hidden=true;$('ccEditor').innerHTML='';updateComplaintStatus()}
+function commitComplaint(value){value=value.trim();if(!value||ccDuplicate(value))return;d.complaints[ccEditing]=value;closeComplaint();renderComplaints();persist();$('ccAdd').focus()}
+function hasComplaint(v){return d.complaints.some(c=>c.toLowerCase()===v.toLowerCase())}
+function addCustom(){const input=$('ccCustom'),v=input.value.trim();if(!v||hasComplaint(v))return;d.complaints.push(v);input.value='';renderComplaints();persist();renderComplaintOptions();input.focus()}
+function finishComplaint(){const input=$('ccCustom');if(input&&input.value.trim()){updatePending();input.focus();return false}closeComplaint();$('ccAdd').focus();return true}
+function showComplaintEditor(index=null){closeComplaint();ccEditing=index;ccOpen=true;const box=$('ccEditor');box.hidden=false;
+if(index!==null){box.innerHTML='<div class="row"><strong>Edit chief complaint</strong><div class="spacer"></div><button id="ccClose" class="link">Cancel</button></div><div class="cc-picker-row"><input id="ccEditText" aria-label="Edit chief complaint"><button id="ccApply">Apply</button></div>';const input=$('ccEditText');input.value=d.complaints[index];$('ccApply').onclick=()=>commitComplaint(input.value);input.onkeydown=e=>{if(e.key==='Enter')commitComplaint(input.value);if(e.key==='Escape')closeComplaint()};$('ccClose').onclick=closeComplaint;input.focus();input.select();return}
+box.innerHTML=`<label for="ccCustom">Enter a chief complaint</label><div class="cc-picker-row"><input id="ccCustom" placeholder="Type a chief complaint…" autocomplete="off" aria-describedby="ccHint"><button id="ccCustomAdd">Add</button></div><p id="ccHint" class="muted" aria-live="polite">Press Enter or Add to include the complaint.</p>${complaintCatalog.length?'<div class="cc-catalog"><label for="ccSearch">Select from clinic chief complaints</label><input type="search" id="ccSearch" placeholder="Search clinic list…"><div class="cc-results" id="ccOptions"></div></div>':''}<div class="cc-picker-footer"><span class="muted">Changes to included complaints are saved automatically.</span><button class="red" id="ccClose">Done</button></div>`;
+$('ccCustom').oninput=updatePending;$('ccCustom').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();addCustom()}if(e.key==='Escape')finishComplaint()};$('ccCustomAdd').onclick=addCustom;$('ccClose').onclick=finishComplaint;if($('ccSearch'))$('ccSearch').oninput=renderComplaintOptions;renderComplaintOptions();$('ccCustom').focus()}
+function updatePending(){const v=$('ccCustom').value.trim(),duplicate=hasComplaint(v);$('ccCustomAdd').disabled=!v||duplicate;$('ccClose').disabled=!!v;$('ccHint').textContent=v?(duplicate?'Already included. Clear this entry to finish.':'Press Enter or Add to include this complaint, or clear the text to discard it.'):'Press Enter or Add to include the complaint.';updateComplaintStatus()}
+function updateComplaintStatus(){if(!storageOK||d.signed)return;const pending=$('ccCustom')?.value.trim();$('saveStatus').textContent=pending?'Draft saved · complaint not added':'All changes saved'}
+function renderComplaintOptions(){const options=$('ccOptions');if(options){const value=$('ccSearch').value.trim().toLowerCase();const results=complaintCatalog.filter(c=>c.toLowerCase().includes(value));options.innerHTML=results.map(c=>`<label class="cc-check"><input type="checkbox" data-cc-check="${esc(c)}" ${hasComplaint(c)?'checked':''}><span>${esc(c)}</span><span class="selection-status">${hasComplaint(c)?'Included':''}</span></label>`).join('')||'<p class="muted">No matching clinic complaints.</p>'}updatePending()}
+$('ccEditor').addEventListener('change',e=>{const input=e.target;if(!input.matches('[data-cc-check]'))return;const c=input.dataset.ccCheck;if(input.checked&&!hasComplaint(c))d.complaints.push(c);else if(!input.checked)d.complaints=d.complaints.filter(x=>x.toLowerCase()!==c.toLowerCase());renderComplaints();persist();input.closest('label').querySelector('.selection-status').textContent=input.checked?'Included':'';updatePending()});
+$('ccHistory').onclick=()=>{const panel=$('ccOriginal');panel.hidden=!panel.hidden;$('ccHistory').setAttribute('aria-expanded',String(!panel.hidden))};
+$('complaintSection').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||mode!=='edit')return;const a=b.dataset;if(b.id==='ccAdd'){if(ccOpen){if(ccEditing!==null)closeComplaint();else finishComplaint()}else showComplaintEditor()}else if('ccEdit'in a){if($('ccCustom')?.value.trim()){finishComplaint();return}showComplaintEditor(+a.ccEdit)}else if('ccRemove'in a){if(ccEditing!==null)closeComplaint();d.complaints.splice(+a.ccRemove,1);renderComplaints();persist();if($('ccCustom'))renderComplaintOptions()}else if('ccRestore'in a){if(ccEditing!==null)closeComplaint();const c=originalComplaints[+a.ccRestore];if(!hasComplaint(c)){d.complaints.push(c);renderComplaints();persist();if($('ccCustom'))renderComplaintOptions()}}});
+renderComplaints();
+if(!complaintCatalog.length){$('catalogDemo').href=location.pathname.split('/').pop();$('catalogDemo').textContent='Test with clinic list'}
+
+const reviewKeys=['Vitals','Medications','Allergies','History'];let activeRef=null,lastRef='Vitals';
+function reviewStatus(k){return k==='Vitals'?'Recorded':d.review[k]?'Verified':'Not verified'}
+function renderReview(){$('review').innerHTML=reviewKeys.map(k=>`<button data-ref="${k}" aria-expanded="${activeRef===k}" class="${activeRef===k?'ref-active':''}"><strong>${k==='History'?'Clinical history':k}</strong><span class="${(k==='Vitals'||d.review[k])?'verified':'muted'}">${(k==='Vitals'||d.review[k])?'✓ ':''}${reviewStatus(k)}</span></button>`).join('')}
+
+function closeRef(){activeRef=null;$('reference').hidden=true;$('refToggle').setAttribute('aria-expanded','false');renderReview()}
+$('refToggle').onclick=()=>$('reference').hidden?showRef():closeRef();
+
+const historyRecords=chartSeed().History;
+let historyPicker=false,historyPending=[];
+const historyCategories=[...new Set(historyRecords.map(h=>h.category))];
+function historyText(){return [...historyCategories.map(c=>{const a=d.includedHistory.filter(h=>h.category===c);return a.length?c+': '+a.map(h=>h.value).join('; '):''}),richText(d.history)].filter(Boolean).join('\n')}
+function historyHTML(){return [...historyCategories.map(c=>{const a=d.includedHistory.filter(h=>h.category===c);return a.length?`<strong class="history-label">${esc(c)}:</strong> ${esc(a.map(h=>h.value).join('; '))}`:''}),richHTML(d.history)].filter(Boolean).join('<br>')}
+function renderHistory(){hideDetachedToolbar();const el=$('history'),open=expanded.history,summary=historyText();el.innerHTML=`<div class="heading"><h3>Relevant clinical history</h3><div class="spacer"></div><button class="link" data-expand="history" aria-expanded="${open}">${open?'Collapse':summary?'Edit':'+ Include'}</button></div>`;if(!open){if(summary)el.innerHTML+=`<div class="reviewtext">${historyHTML()}</div>`;return}
+el.innerHTML+=`<div class="row ros-tools"><button class="link" data-history-picker aria-expanded="${historyPicker}">+ Include from patient history</button><div class="spacer"></div><button class="future-tool" disabled title="Future capability: verbatim dictation">Dictate</button></div>`;
+if(historyPicker){el.innerHTML+=`<div class="ros-picker"><strong>Select relevant history</strong>${historyCategories.map(c=>`<div style="margin-top:10px"><strong class="small">${esc(c)}</strong><div class="ros-options" style="grid-template-columns:1fr">${historyRecords.filter(h=>h.category===c).map(h=>`<label><input type="checkbox" data-history-choice="${h.id}" ${historyPending.includes(h.id)?'checked':''}><span>${esc(h.value)}</span><span class="selection-status">${historyPending.includes(h.id)?'Included':''}</span></label>`).join('')}</div></div>`).join('')}<div class="row"><span class="muted" id="historyCount">${historyPending.length} selected</span><div class="spacer"></div><button class="red" data-history-commit>Done</button></div></div>`}
+el.innerHTML+=historyCategories.map(c=>{const a=d.includedHistory.filter(h=>h.category===c);return a.length?`<div class="included-history-group" style="margin:8px 0"><strong class="history-label">${esc(c)}</strong>${a.map(h=>`<div class="row included-history-row" style="padding:4px 0"><span>${esc(h.value)}</span><div class="spacer"></div><button class="link" data-history-remove="${esc(h.id)}" aria-label="Remove ${esc(h.value)} from note" title="Remove from note only">×</button></div>`).join('')}</div>`:''}).join('');el.innerHTML+=`<label for="historyNarrative"><strong>Additional narrative</strong></label><textarea id="historyNarrative" class="editor" rows="2" placeholder="Document additional relevant clinical history…">${esc(d.history)}</textarea><p class="muted small">Including or removing history here does not modify the patient's chart.</p>`;bind($('historyNarrative'),v=>d.history=v)}
+$('history').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||mode!=='edit')return;const a=b.dataset;if('historyPicker'in a){historyPicker=!historyPicker;historyPending=d.includedHistory.map(h=>h.id);renderHistory()}if('historyCancel'in a){historyPicker=false;historyPending=[];renderHistory()}if('historyCommit'in a){historyPicker=false;historyPending=[];renderHistory()}if('historyRemove'in a){d.includedHistory=d.includedHistory.filter(h=>h.id!==a.historyRemove);historyPending=historyPending.filter(id=>id!==a.historyRemove);persist();renderHistory()}});
+$('history').addEventListener('change',e=>{const id=e.target.dataset.historyChoice;if(!id||mode!=='edit')return;const checked=e.target.checked;const record=historyRecords.find(h=>h.id===id);if(checked&&record&&!d.includedHistory.some(h=>h.id===id))d.includedHistory.push({...record});if(!checked)d.includedHistory=d.includedHistory.filter(h=>h.id!==id);historyPending=d.includedHistory.map(h=>h.id);persist();renderHistory();document.querySelector(`[data-history-choice="${id}"]`)?.focus({preventScroll:true})});
+
+function rosShown(){return systems.filter(s=>d.favorites.includes(s)||d.visible.includes(s)||(d.ros[s]||'').trim())}
+function rosFindings(){return systems.filter(s=>(d.ros[s]||'').trim())}
+function renderOptional(k,title){hideDetachedToolbar();const el=$(k),open=expanded[k];let summary=k==='ros'?rosFindings().map(s=>`<div class="rich-summary"><strong class="finding-label">${esc(s)}:</strong> ${richHTML(d.ros[s])}</div>`).join(''):d[k]?`<p style="white-space:pre-wrap">${esc(d[k])}</p>`:'';el.innerHTML=`<div class="heading"><h3>${title}</h3><div class="spacer"></div><button class="link" data-expand="${k}" aria-expanded="${open}">${open?'Collapse':summary?'Edit':k==='ros'?'+ Document':'+ Include'}</button></div>`;if(!open){el.innerHTML+=summary;return}if(k!=='ros'){el.innerHTML+=`<textarea rows="2" class="editor" aria-label="${title}" placeholder="Document relevant findings…">${esc(d[k])}</textarea>`;bind(el.querySelector('textarea'),v=>d[k]=v);return}
+const shown=rosShown();el.innerHTML+=`<div class="row ros-tools"><button class="link" data-ros-picker="favorites" aria-expanded="${rosPicker==='favorites'}">☆ Manage favorites</button><button class="link" data-ros-picker="additional" aria-expanded="${rosPicker==='additional'}" ${d.favorites.length===systems.length&&rosPicker!=='additional'?'disabled':''}>+ Show additional systems</button><div class="spacer"></div><button class="future-tool" disabled title="Future capability: verbatim dictation">Dictate</button></div>`;
+if(rosPicker){const opts=rosPicker==='favorites'?systems:systems.filter(s=>!d.favorites.includes(s));el.innerHTML+=`<div class="ros-picker"><strong>${rosPicker==='favorites'?'Manage clinician favorites':'Add systems to this encounter'}</strong><p class="muted">${rosPicker==='favorites'?'Favorites determine which systems initially appear in future encounters.':'Select additional systems to document during this visit.'}</p><div class="ros-options">${opts.map(s=>`<label><input type="checkbox" data-ros-choice="${esc(s)}" ${(rosPicker==='favorites'?rosPending.includes(s):d.visible.includes(s)||!!richText(d.ros[s]))?'checked':''} ${rosPicker==='additional'&&richText(d.ros[s])?'disabled title="Documented findings are retained"':''}> <span>${esc(s)}</span>${rosPicker==='additional'?`<span class="selection-status">${d.visible.includes(s)||richText(d.ros[s])?'Displayed':''}</span>`:''}</label>`).join('')}</div><div class="row"><button class="link" data-ros-all>Select all</button><button class="link" data-ros-none>Clear all</button><div class="spacer"></div>${rosPicker==='favorites'?'<button data-ros-cancel>Cancel</button>':''}<button class="red" data-ros-commit>${rosPicker==='favorites'?'Save favorites':'Done'}</button></div></div>`}
+el.innerHTML+=shown.map(s=>`<div class="rosrow"><label for="ros-${systems.indexOf(s)}">${esc(s)}</label><textarea id="ros-${systems.indexOf(s)}" data-system="${esc(s)}" class="editor" rows="1" placeholder="Relevant findings…">${esc(d.ros[s]||'')}</textarea></div>`).join('')+`<p class="muted small">${shown.length?'Only documented findings will appear in the note.':'No systems selected. Manage favorites or show additional systems to begin.'}</p>`;el.querySelectorAll('textarea').forEach(t=>bind(t,v=>d.ros[t.dataset.system]=v))}
+function examShown(){return examAreas.filter(s=>d.examFavorites.includes(s)||d.examVisible.includes(s)||(d.exam[s]||'').trim())}
+function examFindings(){return examAreas.filter(s=>(d.exam[s]||'').trim())}
+function renderExam(){hideDetachedToolbar();const el=$('exam'),open=expanded.exam;const summary=examFindings().map(s=>`<div class="rich-summary"><strong class="finding-label">${esc(s)}:</strong> ${richHTML(d.exam[s])}</div>`).join('');el.innerHTML=`<div class="heading"><h3>Physical examination</h3><div class="spacer"></div><button class="link" data-expand="exam" aria-expanded="${open}">${open?'Collapse':summary?'Edit':'+ Document'}</button></div>`;if(!open){el.innerHTML+=summary;return}
+const shown=examShown();el.innerHTML+=`<div class="row ros-tools"><button class="link" data-exam-picker="favorites" aria-expanded="${examPicker==='favorites'}">☆ Manage favorites</button><button class="link" data-exam-picker="additional" aria-expanded="${examPicker==='additional'}" ${d.examFavorites.length===examAreas.length&&examPicker!=='additional'?'disabled':''}>+ Show additional areas</button><div class="spacer"></div><button class="future-tool" disabled title="Future capability: verbatim dictation">Dictate</button></div>`;
+if(examPicker){const opts=examPicker==='favorites'?examAreas:examAreas.filter(s=>!d.examFavorites.includes(s));el.innerHTML+=`<div class="ros-picker"><strong>${examPicker==='favorites'?'Manage clinician favorites':'Add examination areas to this encounter'}</strong><p class="muted">${examPicker==='favorites'?'Favorites determine which areas initially appear in future encounters.':'Select additional examination areas to document during this visit.'}</p><div class="ros-options">${opts.map(s=>`<label><input type="checkbox" data-exam-choice="${esc(s)}" ${(examPicker==='favorites'?examPending.includes(s):d.examVisible.includes(s)||!!richText(d.exam[s]))?'checked':''} ${examPicker==='additional'&&richText(d.exam[s])?'disabled title="Documented findings are retained"':''}> <span>${esc(s)}</span>${examPicker==='additional'?`<span class="selection-status">${d.examVisible.includes(s)||richText(d.exam[s])?'Displayed':''}</span>`:''}</label>`).join('')}</div><div class="row"><button class="link" data-exam-all>Select all</button><button class="link" data-exam-none>Clear all</button><div class="spacer"></div>${examPicker==='favorites'?'<button data-exam-cancel>Cancel</button>':''}<button class="red" data-exam-commit>${examPicker==='favorites'?'Save favorites':'Done'}</button></div></div>`}
+el.innerHTML+=shown.map(s=>`<div class="rosrow"><label for="exam-${examAreas.indexOf(s)}">${esc(s)}</label><textarea id="exam-${examAreas.indexOf(s)}" data-system="${esc(s)}" class="editor" rows="1" placeholder="Examination findings…">${esc(d.exam[s]||'')}</textarea></div>`).join('')+`<p class="muted small">${shown.length?'Only documented examination findings will appear in the note.':'No examination areas selected. Manage favorites or show additional areas to begin.'}</p>`;el.querySelectorAll('textarea').forEach(t=>bind(t,v=>d.exam[t.dataset.system]=v))}
+
+const codes=['M25.511','K21.9','E78.5','E11.9','I10'];const dxCatalog=[{name:'Headache, unspecified',code:'R51.9'},{name:'Chest pain, unspecified',code:'R07.9'},{name:'Acute upper respiratory infection, unspecified',code:'J06.9'},{name:'Acute bronchitis, unspecified',code:'J20.9'},{name:'Other fatigue',code:'R53.83'},{name:'Type 2 diabetes mellitus without complications',code:'E11.9'},{name:'Essential (primary) hypertension',code:'I10'},{name:'Pain in right shoulder',code:'M25.511'},{name:'Gastro-esophageal reflux disease without esophagitis',code:'K21.9'},{name:'Hyperlipidemia, unspecified',code:'E78.5'}];let dxSelected=null,dragIndex=null;
+function allProblems(){return d.chart.Problems}
+function hasPlan(p){return d.plans.some(x=>x.name===p.name||p.code&&x.code===p.code)}
+function renderPlans(){hideDetachedToolbar();$('plans').innerHTML=d.plans.map((p,i)=>`<div class="problem" data-plan-row="${i}"><div class="row plan-head"><span class="drag-handle" draggable="true" data-drag="${i}" title="Drag to reorder">⠿</span><strong class="diagnosis-label">${i+1}. ${esc(p.name)}</strong>${i===0?'<span class="primary">Primary</span>':''}<div class="spacer"></div><span class="muted small">${esc(p.code||'')}</span><details class="plan-actions"><summary aria-label="Actions for ${esc(p.name)}">⋯</summary><div class="plan-menu"><button data-primary="${i}" ${i===0?'disabled':''}>Make primary</button><button data-move="${i}" data-step="-1" ${i<=1?'disabled':''}>Move up</button><button data-move="${i}" data-step="1" ${i===0||i===d.plans.length-1?'disabled':''}>Move down</button><button class="danger" data-remove="${i}">Remove from encounter</button></div></details></div><textarea class="editor" rows="2" data-plan="${i}" aria-label="Assessment and plan for ${esc(p.name)}" placeholder="Document assessment and plan…">${esc(p.text)}</textarea></div>`).join('')||'<p class="muted">No diagnoses selected for this encounter.</p>';$('plans').querySelectorAll('textarea').forEach(t=>bind(t,v=>d.plans[+t.dataset.plan].text=v))}
+function addProblem(name,code='',longitudinal=false){name=name.trim();if(!name||hasPlan({name,code}))return;d.plans.push({name,code,text:''});if(longitudinal&&!allProblems().some(x=>x.name===name||x.code===code)){d.chart.Problems.push({id:newChartId(),name,code});syncChart();if(activeRef==='Problems')showRef('Problems')}persist();renderPlans();if(!$('problemChoices').hidden)renderExisting()}
+function closeDx(){$('dxForm').hidden=true;$('problemChoices').hidden=true;dxSelected=null}
+function renderExisting(){const box=$('problemChoices');box.innerHTML='<strong>Select problems addressed today</strong>'+allProblems().map((p,i)=>`<label class="cc-check"><input type="checkbox" style="accent-color:#b71920;width:17px;height:17px" data-existing="${i}" ${hasPlan(p)?'checked':''}> ${esc(p.name)} <span class="spacer"></span><span class="${hasPlan(p)?'selection-status':'muted small'}">${hasPlan(p)?'Included':esc(p.code)}</span></label>`).join('')+'<div id="existingConfirm"></div><div class="row"><span class="muted small">Selections update the note immediately.</span><div class="spacer"></div><button class="red" id="commitExisting">Done</button></div>';box.onchange=e=>{if(mode!=='edit'||!e.target.matches('[data-existing]'))return;const idx=+e.target.dataset.existing,p=allProblems()[idx];if(e.target.checked){addProblem(p.name,p.code);return}const plan=d.plans.find(x=>x.name===p.name||p.code&&x.code===p.code);if(!plan)return;if(!richText(plan.text)){removePlan(plan);return}e.target.checked=true;const confirm=$('existingConfirm');confirm.innerHTML=`<div class="plan-remove-confirm ros-picker"><strong>Remove ${esc(plan.name)} from this encounter?</strong><p class="muted">Its narrative will be removed from the draft. The Problem List will not change.</p><div class="row"><div class="spacer"></div><button id="cancelExistingRemoval">Cancel</button><button class="red" id="confirmExistingRemoval">Remove diagnosis</button></div></div>`;$('cancelExistingRemoval').onclick=()=>{confirm.innerHTML='';e.target.focus({preventScroll:true})};$('confirmExistingRemoval').onclick=()=>removePlan(plan);$('cancelExistingRemoval').focus({preventScroll:true})};$('commitExisting').onclick=closeDx}
+function renderDx(){const q=$('dxInput').value.toLowerCase().trim();$('dxResults').innerHTML=dxCatalog.filter(p=>!hasPlan(p)&&(p.name+' '+p.code).toLowerCase().includes(q)).map(p=>`<button class="dx-result" data-dx-code="${p.code}" aria-pressed="${dxSelected?.code===p.code}">${esc(p.name)}<span class="spacer"></span><span class="muted">${p.code}</span></button>`).join('')||'<p class="muted">No matching diagnosis in the prototype catalog.</p>';$('addDx').disabled=!dxSelected;}
+$('plans').addEventListener('click',e=>{const b=e.target.closest('[data-move]');if(!b||mode!=='edit')return;const i=+b.dataset.move,j=i+ +b.dataset.step;if(i>0&&j>0&&j<d.plans.length){[d.plans[i],d.plans[j]]=[d.plans[j],d.plans[i]];persist();renderPlans()}});
+function closePlanMenus(except=null){document.querySelectorAll('.plan-actions[open]').forEach(m=>{if(m!==except)m.open=false})}
+function removePlan(p){const i=d.plans.indexOf(p);if(i<0||mode!=='edit')return;d.plans.splice(i,1);persist();renderPlans();if(!$('problemChoices').hidden)renderExisting()}
+function requestPlanRemoval(i){const p=d.plans[i];if(!p)return;closePlanMenus();document.querySelectorAll('.plan-remove-confirm').forEach(x=>x.remove());if(!String(p.text||'').trim()){removePlan(p);return}const row=$('plans').querySelector(`[data-plan-row="${i}"]`);const panel=document.createElement('div');panel.className='plan-remove-confirm ros-picker';panel.setAttribute('role','group');panel.setAttribute('aria-label','Confirm diagnosis removal');panel.innerHTML=`<strong>Remove ${esc(p.name)} from this encounter?</strong><p class="muted">Its assessment and plan narrative will be removed from this draft. The patient's Problem List will not change.</p><div class="row"><div class="spacer"></div><button data-cancel-removal>Cancel</button><button class="red" data-confirm-removal>Remove diagnosis</button></div>`;row.append(panel);panel.querySelector('[data-cancel-removal]').onclick=()=>{panel.remove();row.querySelector('summary').focus()};panel.querySelector('[data-confirm-removal]').onclick=()=>removePlan(p);panel.querySelector('[data-cancel-removal]').focus()}
+document.addEventListener('click',e=>{const menu=e.target.closest('.plan-actions');closePlanMenus(menu)},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const menu=document.querySelector('.plan-actions[open]');if(menu){menu.open=false;menu.querySelector('summary').focus();e.preventDefault()}}});
+$('plans').addEventListener('dragstart',e=>{const h=e.target.closest('[data-drag]');if(!h)return;dragIndex=+h.dataset.drag;e.dataTransfer.setData('text/plain',String(dragIndex));e.dataTransfer.effectAllowed='move'});$('plans').addEventListener('dragover',e=>{const r=e.target.closest('[data-plan-row]');if(r&&dragIndex>0&&+r.dataset.planRow>0){e.preventDefault();r.classList.add('drag-over')}});$('plans').addEventListener('dragleave',e=>e.target.closest('[data-plan-row]')?.classList.remove('drag-over'));$('plans').addEventListener('drop',e=>{const r=e.target.closest('[data-plan-row]');if(r&&dragIndex>0&&+r.dataset.planRow>0){e.preventDefault();const j=+r.dataset.planRow;d.plans.splice(j,0,d.plans.splice(dragIndex,1)[0]);persist();renderPlans()}dragIndex=null});$('plans').addEventListener('dragend',()=>{dragIndex=null;document.querySelectorAll('.drag-over').forEach(x=>x.classList.remove('drag-over'))});
+/* v1.1: one simulated chart source shared by overview, reference, and note. */
+function chartSeed(){
+ return {
+  Allergies:[
+   {id:'a-1',allergen:'Shellfish',reaction:'Anaphylaxis',severity:'Severe'},
+   {id:'a-2',allergen:'Latex',reaction:'Contact dermatitis',severity:'Mild'},
+   {id:'a-3',allergen:'Penicillin',reaction:'Hives',severity:'Moderate'}],
+  Medications:[
+   {id:'m-1',name:'Acetaminophen 500 mg',instructions:'2 tablets every 6 hours as needed'},
+   {id:'m-2',name:'Omeprazole 20 mg',instructions:'Daily before breakfast'},
+   {id:'m-3',name:'Atorvastatin 20 mg',instructions:'At bedtime'},
+   {id:'m-4',name:'Metformin 500 mg',instructions:'Twice daily with meals'},
+   {id:'m-5',name:'Lisinopril 10 mg',instructions:'Daily'}],
+  History:[
+   {id:'pmh-1',category:'Past medical history',value:'Hyperlipidemia'},
+   {id:'pmh-2',category:'Past medical history',value:'Type 2 diabetes'},
+   {id:'pmh-3',category:'Past medical history',value:'Childhood asthma'},
+   {id:'psh-1',category:'Past surgical history',value:'Appendectomy'},
+   {id:'psh-2',category:'Past surgical history',value:'Cholecystectomy'},
+   {id:'fh-1',category:'Family history',value:'Mother — type 2 diabetes'},
+   {id:'fh-2',category:'Family history',value:'Father — heart disease'},
+   {id:'fh-3',category:'Family history',value:'Sister — breast cancer'},
+   {id:'sh-1',category:'Social history',value:'Former tobacco use'},
+   {id:'sh-2',category:'Social history',value:'Social alcohol use'}],
+  Problems:[
+   {id:'p-1',name:'Pain in right shoulder',code:'M25.511'},
+   {id:'p-2',name:'Gastro-esophageal reflux disease without esophagitis',code:'K21.9'},
+   {id:'p-3',name:'Hyperlipidemia, unspecified',code:'E78.5'},
+   {id:'p-4',name:'Type 2 diabetes mellitus without complications',code:'E11.9'},
+   {id:'p-5',name:'Essential (primary) hypertension',code:'I10'}],
+  Vitals:[
+   {date:'2026-12-02',systolic:146,diastolic:88,hr:78,rr:16,temp:36.8,spo2:98,weight:76.2,height:162.6},
+   {date:'2026-11-30',systolic:120,diastolic:80,hr:72,rr:16,temp:37,spo2:98,weight:75.8,height:162.6},
+   {date:'2026-09-08',systolic:134,diastolic:82,hr:74,rr:16,temp:36.7,spo2:97,weight:75.5,height:162.6},
+   {date:'2026-06-15',systolic:138,diastolic:84,hr:76,rr:18,temp:36.8,spo2:98,weight:74.9,height:162.6},
+   {date:'2026-03-12',systolic:142,diastolic:86,hr:80,rr:18,temp:36.9,spo2:98,weight:74.4,height:162.6}]
+ };
+}
+const VITALS=[
+ {key:'bp',label:'Blood pressure',short:'BP',unit:'mmHg',fields:['systolic','diastolic']},
+ {key:'hr',label:'Heart rate',short:'Heart rate',unit:'bpm',fields:['hr']},
+ {key:'rr',label:'Respiratory rate',short:'Resp. rate',unit:'/min',fields:['rr']},
+ {key:'temp',label:'Temperature',short:'Temp.',fields:['temp'],dual:true},
+ {key:'spo2',label:'SpO₂',short:'SpO₂',unit:'%',fields:['spo2']},
+ {key:'weight',label:'Weight',short:'Weight',fields:['weight'],dual:true},
+ {key:'height',label:'Height',short:'Height',fields:['height'],dual:true},
+ {key:'bmi',label:'BMI',short:'BMI',unit:'kg/m²',fields:['bmi']}
+];
+const UPDATE_DOMAINS=['Vitals','Medications','Allergies','History','Problems'];
+const HISTORY_CATEGORIES=['Past medical history','Past surgical history','Family history','Social history'];
+const chartName=k=>k==='History'?'Clinical history':k==='Problems'?'Problem list':k;
+const updateName=k=>'Update '+chartName(k).toLowerCase();
+const finite=v=>typeof v==='number'&&Number.isFinite(v);
+const dateLabel=(date,year=false)=>new Date(date+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',...(year?{year:'numeric'}:{})});
+const currentVitals=()=>d.chart.Vitals[0];
+const previousVitals=()=>d.chart.Vitals[1];
+const newChartId=()=> 'new-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9);
+const canUpdateChart=()=> mode==='edit'&&!d.signed&&!d.closed;
+function bmi(v){return finite(v.weight)&&finite(v.height)&&v.height>0?v.weight/(v.height/100)**2:null}
+function converted(key,value,units){
+ if(!finite(value))return null;
+ if(units==='us') return key==='weight'?value/0.45359237:key==='height'?value/2.54:key==='temp'?value*9/5+32:value;
+ return value;
+}
+function vitalUnit(key,units){
+ if(key==='weight')return units==='us'?'lb':'kg';
+ if(key==='height')return units==='us'?'in':'cm';
+ if(key==='temp')return units==='us'?'°F':'°C';
+ return VITALS.find(v=>v.key===key)?.unit||'';
+}
+function fmtVital(key,v,units){
+ if(key==='bp')return finite(v.systolic)&&finite(v.diastolic)?v.systolic+'/'+v.diastolic+' mmHg':'—';
+ const value=key==='bmi'?bmi(v):v[key];if(!finite(value))return '—';
+ const number=converted(key,value,units),unit=vitalUnit(key,units);
+ if(key==='height'&&units==='us'){const total=Math.round(number);return Math.floor(total/12)+' ft '+total%12+' in'}
+ const formatted=['weight','height','temp','bmi'].includes(key)?number.toFixed(1):String(number);
+ return formatted+(unit==='%'||unit==='/min'?'':' ')+unit;
+}
+function vitalDisplay(key,v,pref=d.unitPreference){
+ if(!v)return '—';
+ const main=fmtVital(key,v,pref==='us'?'us':'metric');
+ return esc(main)+(pref==='both'&&main!=='—'&&VITALS.find(x=>x.key===key)?.dual?'<span class="unit-alt">'+esc(fmtVital(key,v,'us'))+'</span>':'');
+}
+function noteVitalsText(v){
+ // Keep signed/preview narrative stable, independent of clinician display preference.
+ return VITALS.map(m=>m.label+': '+fmtVital(m.key,v,'metric')+(m.dual&&fmtVital(m.key,v,'metric')!=='—'?' ('+fmtVital(m.key,v,'us')+')':'')).join(' · ');
+}
+function chartRows(k){
+ const a=d.chart[k]||[];
+ if(k==='Allergies')return a.map(x=>x.allergen+' — '+x.reaction+' ('+x.severity+')');
+ if(k==='Medications')return a.map(x=>x.name+' · '+x.instructions);
+ if(k==='History')return HISTORY_CATEGORIES.map(c=>({c,values:a.filter(x=>x.category===c).map(x=>x.value)})).filter(x=>x.values.length).map(x=>x.c+': '+x.values.join('; '));
+ if(k==='Problems')return a.map(x=>x.name+(x.code?' · '+x.code:''));
+ return [];
+}
+function syncChart(){
+ data.Allergies=chartRows('Allergies');data.Medications=chartRows('Medications');data.History=chartRows('History');data.Problems=chartRows('Problems');
+ historyRecords.splice(0,historyRecords.length,...d.chart.History.map(h=>({...h})));
+}
+function unitPicker(){return '<div class="unit-line"><label for="v11Units">Display units</label><select id="v11Units"><option value="both">Metric + US</option><option value="metric">Metric</option><option value="us">US customary</option></select></div>';}
+function vitalComparison(){
+ const now=currentVitals(),prior=previousVitals();
+ return unitPicker()+'<table class="vital-table"><thead><tr><th scope="col">Vital</th><th scope="col">Today<br>'+esc(dateLabel(now.date))+'</th><th scope="col">Last<br>'+esc(prior?dateLabel(prior.date,true):'—')+'</th><th scope="col"><span class="small">Trend</span></th></tr></thead><tbody>'+VITALS.map(m=>'<tr><td>'+esc(m.short)+'</td><td>'+vitalDisplay(m.key,now)+'</td><td>'+vitalDisplay(m.key,prior)+'</td><td><button class="trend-link" data-vital-trend="'+m.key+'" aria-label="View '+esc(m.label)+' trend">Trend</button></td></tr>').join('')+'</tbody></table><p class="data-note">Today = current encounter. Earlier measurements are read-only.</p>';
+}
+let chartDialogReturn=null,chartDialogScroll=0,refFeedback='',chartDraft=null,chartDomain=null,entryUnits='metric';
+function dialogHeader(title,description=''){
+ return '<header class="dialog-header"><div class="row"><h2 id="chartDialogTitle">'+esc(title)+'</h2><div class="spacer"></div><button type="button" class="link" data-chart-close aria-label="Close dialog">×</button></div>'+(description?'<p class="muted">'+esc(description)+'</p>':'')+'</header>';
+}
+function openChartDialog(html,trigger){
+ const el=$('chartDialog');
+ if(!el.open){chartDialogReturn=trigger||document.activeElement;chartDialogScroll=window.scrollY;el.innerHTML=html;el.showModal()}else el.innerHTML=html;
+}
+function restoreChartFocus(){
+ const trigger=chartDialogReturn;chartDialogReturn=null;
+ requestAnimationFrame(()=>{window.scrollTo(0,chartDialogScroll);if(trigger?.isConnected)trigger.focus({preventScroll:true});else $('reference').querySelector('[data-update-chart]')?.focus({preventScroll:true});});
+}
+$('chartDialog').addEventListener('close',restoreChartFocus);
+function closeChartDialog(){if($('chartDialog').open)$('chartDialog').close()}
+function configureUnitPicker(){
+ const select=$('v11Units');if(!select)return;select.value=d.unitPreference;
+ select.onchange=()=>{d.unitPreference=select.value;persist();showRef('Vitals');$('v11Units')?.focus({preventScroll:true})};
+}
+function refContent(k){
+ if(k==='Vitals')return vitalComparison();
+ if(k==='Patient Overview')return '<p>Review and update the patient’s chart without leaving the note.</p><button class="red" data-open-overview>Open patient overview</button>';
+ const entries=UPDATE_DOMAINS.includes(k)?chartRows(k):(data[k]||[]);
+ return entries.length?entries.map(t=>'<p>'+esc(t)+'</p>').join(''):'<p class="muted">'+(UPDATE_DOMAINS.includes(k)?'No entries recorded in this synthetic chart.':'Not implemented in this design prototype.')+'</p>';
+}
+function showRef(k){
+ k=k||lastRef;activeRef=k;lastRef=k;
+ $('reference').hidden=false;$('refToggle').setAttribute('aria-expanded','true');
+ const update=UPDATE_DOMAINS.includes(k)&&canUpdateChart()?'<button data-update-chart="'+esc(k)+'">'+esc(updateName(k))+'</button>':'';
+ const verification=reviewKeys.includes(k)&&k!=='Vitals'?(d.review[k]?'<p class="verified">✓ Verified</p>':'')+(canUpdateChart()?'<button class="'+(d.review[k]?'':'red')+'" data-reviewed="'+esc(k)+'">'+(d.review[k]?'Undo verification':'Mark verified')+'</button>':''):'';
+ $('reference').innerHTML='<div class="row"><h2>Chart reference</h2><div class="spacer"></div><button class="link" id="closeRef" aria-label="Close reference">×</button></div><div class="ref-tabs" aria-label="Reference categories">'+[...reviewKeys,'Problems'].map(x=>'<button data-panel-ref="'+x+'" aria-pressed="'+(x===k)+'" class="'+(x===k?'ref-active':'')+'">'+esc(x==='History'?'Clinical history':x)+'</button>').join('')+'</div><section><div class="ref-heading"><h3>'+esc(k==='History'?'Clinical history':k)+'</h3>'+update+'</div>'+(refFeedback?'<div class="ref-feedback" role="status">'+esc(refFeedback)+'</div>':'')+refContent(k)+verification+(k==='Problems'&&canUpdateChart()?'<button id="refAddProblems" class="link ref-add-problems">+ Add problems to assessment and plan</button>':'')+'</section><p class="muted small">Chart reference · Reviewing chart data does not insert it into the note.</p>';
+ refFeedback='';$('reference').scrollTop=0;$('closeRef').onclick=closeRef;
+ if($('refAddProblems'))$('refAddProblems').onclick=()=>{closeRef();closeDx();$('problemChoices').hidden=false;renderExisting();jumpTo('ap')};
+ configureUnitPicker();renderReview();
+}
+function openOverview(trigger){
+ openChartDialog(dialogHeader('Patient overview','Synthetic chart · Review data and open the same update workflows used in Chart reference.')+'<div class="dialog-body"><div class="row"><strong>Eleanor Synthetic-Bennett</strong><span class="muted">· Dec 2, 2026 encounter</span></div>'+UPDATE_DOMAINS.map(k=>'<section class="overview-section"><div class="ref-heading row"><h3>'+esc(chartName(k))+'</h3><div class="spacer"></div>'+(canUpdateChart()?'<button data-update-chart="'+k+'">'+esc(updateName(k))+'</button>':'')+'</div>'+(k==='Vitals'?'<p>'+esc(noteVitalsText(currentVitals()))+'</p>':(chartRows(k).map(x=>'<p>'+esc(x)+'</p>').join('')||'<p class="muted">No entries recorded.</p>'))+'</section>').join('')+'</div><footer class="dialog-footer"><button data-chart-close>Return to documentation</button></footer>',trigger);
+}
+const CHART_FIELDS={
+ Allergies:[{key:'allergen',label:'Allergen'},{key:'reaction',label:'Reaction'},{key:'severity',label:'Severity',choices:['Unknown','Mild','Moderate','Severe']}],
+ Medications:[{key:'name',label:'Medication'},{key:'instructions',label:'Regimen / instructions'}],
+ History:[{key:'category',label:'History type',choices:HISTORY_CATEGORIES},{key:'value',label:'History entry'}],
+ Problems:[{key:'name',label:'Problem / diagnosis'},{key:'code',label:'ICD-10 code',optional:true}]
+};
+const VITAL_FIELDS=[
+ {key:'systolic',label:'Systolic BP',unit:'mmHg',step:1,min:1},
+ {key:'diastolic',label:'Diastolic BP',unit:'mmHg',step:1,min:1},
+ {key:'hr',label:'Heart rate',unit:'bpm',step:1,min:1},
+ {key:'rr',label:'Respiratory rate',unit:'/min',step:1,min:1},
+ {key:'temp',label:'Temperature',step:'any'},
+ {key:'spo2',label:'SpO₂',unit:'%',step:1,min:0,max:100},
+ {key:'weight',label:'Weight',step:'any',min:0.01},
+ {key:'height',label:'Height',step:'any',min:0.01}
+];
+let overviewReturn=false;
+function openChartUpdate(k,trigger){
+ if(!canUpdateChart()||!UPDATE_DOMAINS.includes(k))return;
+ overviewReturn=!!$('chartDialog').open&&!chartDomain;
+ chartDomain=k;chartDraft=k==='Vitals'?{...currentVitals()}:d.chart[k].map(x=>({...x}));
+ entryUnits=d.unitPreference==='us'?'us':'metric';renderChartEditor(trigger);
+}
+function listField(field,item,index){
+ const val=item[field.key]??'',label=esc(field.label);
+ const attrs=' data-chart-field="'+field.key+'" data-chart-index="'+index+'" aria-label="'+label+' '+(index+1)+'"';
+ return '<label class="field">'+label+(field.choices?'<select'+attrs+'>'+field.choices.map(x=>'<option'+(x===val?' selected':'')+'>'+esc(x)+'</option>').join('')+'</select>':'<input'+attrs+' value="'+esc(val)+'" '+(field.optional?'':'required')+' maxlength="300">')+'</label>';
+}
+function vitalField(f){
+ const n=converted(f.key,chartDraft[f.key],entryUnits);
+ const value=finite(n)?String(Math.round(n*10000)/10000):'';
+ return '<label class="field">'+esc(f.label)+' ('+esc(f.unit||vitalUnit(f.key,entryUnits))+')<input type="number" step="'+f.step+'" '+(f.min!==undefined?'min="'+f.min+'" ':'')+(f.max!==undefined?'max="'+f.max+'" ':'')+' data-vital-input="'+f.key+'" value="'+esc(value)+'"></label>';
+}
+function renderChartEditor(trigger){
+ const k=chartDomain;
+ let body;
+ if(k==='Vitals'){
+  body='<p class="muted">Edit measurements for the current encounter only. Earlier measurements remain unchanged. Blank fields are not recorded.</p><label class="field" style="max-width:220px">Entry units<select id="chartEntryUnits"><option value="metric">Metric</option><option value="us">US customary (height in inches)</option></select></label><div class="field-grid">'+VITAL_FIELDS.map(vitalField).join('')+'</div><p class="muted">BMI is calculated from the recorded height and weight.</p>';
+ }else{
+  const fields=CHART_FIELDS[k];
+  body='<p class="muted">'+(k==='History'?'Changes update the chart. History already included in the note remains as captured; remove and re-include it to refresh.':k==='Problems'?'Changes update the longitudinal problem list, not diagnoses already selected for this encounter.':'Update the active synthetic chart list. Saving a change clears the domain’s review verification.')+'</p><div id="chartRows">'+(chartDraft.length?chartDraft.map((item,i)=>'<div class="chart-row '+(fields.length===2?'two':'')+'">'+fields.map(f=>listField(f,item,i)).join('')+'<button type="button" data-chart-remove="'+i+'" aria-label="Remove '+esc(chartName(k))+' entry '+(i+1)+'">Remove</button></div>').join(''):'<p class="muted">No entries. Add an entry below.</p>')+'</div><button type="button" class="link" data-chart-add>+ Add '+(k==='Allergies'?'allergy':k==='Medications'?'medication':k==='History'?'history entry':'problem')+'</button>';
+ }
+ openChartDialog(dialogHeader(updateName(k),'Patient chart · Simulated update workflow')+'<form id="chartForm"><div class="dialog-body">'+body+'<p class="form-error" id="chartError" role="alert"></p></div><footer class="dialog-footer"><button type="button" data-chart-cancel>Cancel</button><button type="submit" class="red">Save changes</button></footer></form>',trigger);
+ if(k==='Vitals'){$('chartEntryUnits').value=entryUnits;$('chartEntryUnits').onchange=e=>{entryUnits=e.target.value;renderChartEditor();$('chartEntryUnits').focus()}}
+ $('chartForm').onsubmit=e=>{e.preventDefault();saveChartUpdate()};
+}
+function cancelChartUpdate(){
+ const back=overviewReturn;chartDomain=null;chartDraft=null;overviewReturn=false;
+ if(back)openOverview();else closeChartDialog();
+}
+function saveChartUpdate(){
+ if(!canUpdateChart()||!chartDomain)return;
+ const k=chartDomain,old=d.chart[k];let next;
+ if(k==='Vitals'){
+  const v=chartDraft;if(finite(v.systolic)!==finite(v.diastolic)){$('chartError').textContent='Record both systolic and diastolic blood pressure, or leave both blank.';return}
+  if(finite(v.systolic)&&v.systolic<=v.diastolic){$('chartError').textContent='Systolic pressure must be greater than diastolic pressure.';return}
+  next=[{...v},...old.slice(1)];
+ }else{
+  next=chartDraft.map(x=>{const n={...x};CHART_FIELDS[k].forEach(f=>n[f.key]=String(n[f.key]??'').trim());return n});
+  if(next.some(x=>CHART_FIELDS[k].some(f=>!f.optional&&!x[f.key]))){$('chartError').textContent='Complete the required fields or remove the incomplete entry.';return}
+  if(k==='Problems'){
+   const used=new Set();for(const x of next){const key=x.code?x.code.toUpperCase():x.name.toLowerCase();if(used.has(key)){$('chartError').textContent='Duplicate problems are not allowed.';return}used.add(key)}
+  }
+ }
+ const changed=JSON.stringify(next)!==JSON.stringify(old);
+ const wasReviewed=d.review[k];d.chart[k]=next;if(changed&&['Allergies','Medications','History'].includes(k))d.review[k]=false;
+ if(!persist()){d.chart[k]=old;d.review[k]=wasReviewed;$('chartError').textContent='Unable to save locally. Please retry.';return}
+ syncChart();const back=overviewReturn;chartDomain=null;chartDraft=null;overviewReturn=false;
+ if(k==='History')renderHistory();if(k==='Problems'&&!$('problemChoices').hidden)renderExisting();
+ refFeedback=changed?(k==='Vitals'?'Current encounter vitals updated.':esc(chartName(k))+' updated.'+(wasReviewed?' Review verification cleared.':'')):'No changes made.';
+ showRef(k);if(back)openOverview();else closeChartDialog();
+}
+function trendSeries(m){return m.key==='bp'?[{key:'systolic',name:'Systolic',color:'#b71920'},{key:'diastolic',name:'Diastolic',color:'#446a96'}]:[{key:m.key,name:m.label,color:'#b71920'}]}
+function trendPoint(key,v,units){const value=key==='bmi'?bmi(v):v[key];return converted(key,value,units)}
+function trendGraph(m,rows){
+ const units=d.unitPreference==='us'?'us':'metric',series=trendSeries(m),unit=m.key==='bp'?'mmHg':vitalUnit(m.key,units);
+ const points=series.flatMap(s=>rows.map(r=>trendPoint(s.key,r,units))).filter(finite);
+ if(!points.length)return '<p class="muted">No recorded values for this measurement.</p>';
+ const min=Math.min(...points),max=Math.max(...points),spread=max-min||Math.max(Math.abs(max)*.08,1);
+ let low=min-spread*.15,high=max+spread*.15;if(low===high){low-=1;high+=1}if(max===min){low=min-spread;high=max+spread}
+ const width=640,height=250,left=54,right=24,top=22,bottom=50;
+ const t=r=>Date.parse(r.date+'T00:00:00Z'),first=t(rows[0]),last=t(rows.at(-1));
+ const x=r=>left+(last===first?.5:(t(r)-first)/(last-first))*(width-left-right);
+ const y=v=>top+(high-v)/(high-low)*(height-top-bottom);
+ let svg='<svg class="trend-graph" role="img" aria-label="'+esc(m.label)+' history chart, '+esc(unit)+'; exact values are in the table below" viewBox="0 0 '+width+' '+height+'" xmlns="http://www.w3.org/2000/svg">';
+ for(let i=0;i<5;i++){const v=low+(high-low)*i/4,py=y(v);svg+='<line x1="'+left+'" y1="'+py+'" x2="'+(width-right)+'" y2="'+py+'" stroke="#e0e5ec"/><text x="'+(left-8)+'" y="'+(py+4)+'" text-anchor="end" fill="#52647b" font-size="11">'+esc(v.toFixed(spread<10?1:0))+'</text>'}
+ svg+='<text x="'+left+'" y="13" fill="#52647b" font-size="11">'+esc(unit)+'</text>';
+ const labels=[0,Math.floor((rows.length-1)/2),rows.length-1].filter((n,i,a)=>a.indexOf(n)===i);
+ labels.forEach(i=>{const r=rows[i];svg+='<text x="'+x(r)+'" y="'+(height-24)+'" text-anchor="'+(i===0?'start':i===rows.length-1?'end':'middle')+'" fill="#52647b" font-size="12">'+esc(dateLabel(r.date))+'</text>'});
+ for(const s of series){
+  let segment=[];const flush=()=>{if(segment.length>1)svg+='<polyline points="'+segment.join(' ')+'" fill="none" stroke="'+s.color+'" stroke-width="2.5" stroke-linejoin="round"/>';segment=[]};
+  rows.forEach(r=>{const v=trendPoint(s.key,r,units);if(finite(v))segment.push(x(r)+','+y(v));else flush()});flush();
+  rows.forEach(r=>{const v=trendPoint(s.key,r,units);if(finite(v))svg+='<circle cx="'+x(r)+'" cy="'+y(v)+'" r="4" fill="'+s.color+'"><title>'+esc(dateLabel(r.date,true)+': '+s.name+' '+Number(v.toFixed(2))+' '+unit)+'</title></circle>'});
+ }
+ return svg+'</svg><div class="legend">'+series.map(s=>'<span><i style="background:'+s.color+'"></i>'+esc(s.name)+'</span>').join('')+'</div>';
+}
+function openTrend(key,trigger){
+ const m=VITALS.find(x=>x.key===key);if(!m)return;
+ const rows=[...d.chart.Vitals].reverse();
+ openChartDialog(dialogHeader(m.label+' history','Synthetic encounter measurements · Current and all available prior values')+'<div class="dialog-body">'+trendGraph(m,rows)+'<table class="trend-table"><thead><tr><th>Encounter date</th><th>'+esc(m.label)+'</th></tr></thead><tbody>'+[...rows].reverse().map((r,i)=>'<tr><td>'+esc(dateLabel(r.date,true))+(i===0?' · Current':'')+'</td><td>'+vitalDisplay(m.key,r)+'</td></tr>').join('')+'</tbody></table><p class="muted small">Display units follow your preference. Historical values cannot be edited here.</p></div><footer class="dialog-footer"><button data-chart-close>Close trend</button></footer>',trigger);
+}
+$('chartDialog').addEventListener('input',e=>{
+ const el=e.target;if(el.dataset.chartField&&chartDraft)chartDraft[+el.dataset.chartIndex][el.dataset.chartField]=el.value;
+ if(el.dataset.vitalInput&&chartDraft){const k=el.dataset.vitalInput,n=el.valueAsNumber;chartDraft[k]=finite(n)?(entryUnits==='us'?(k==='weight'?n*0.45359237:k==='height'?n*2.54:k==='temp'?(n-32)*5/9:n):n):null}
+});
+$('chartDialog').addEventListener('change',e=>{
+ const el=e.target;if(el.dataset.chartField&&chartDraft)chartDraft[+el.dataset.chartIndex][el.dataset.chartField]=el.value;
+});
+$('chartDialog').addEventListener('cancel',e=>{if(chartDomain){e.preventDefault();cancelChartUpdate()}});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const a=b.dataset;
+ if(a.updateChart)openChartUpdate(a.updateChart,b);
+ if('openOverview'in a)openOverview(b);
+ if(a.vitalTrend)openTrend(a.vitalTrend,b);
+ if('chartClose'in a){if(chartDomain)cancelChartUpdate();else closeChartDialog()}
+ if('chartCancel'in a)cancelChartUpdate();
+ if('chartAdd'in a&&chartDomain&&chartDomain!=='Vitals'){
+  const fields=CHART_FIELDS[chartDomain],item={id:newChartId()};fields.forEach(f=>item[f.key]=f.choices?f.choices[0]:'');chartDraft.push(item);renderChartEditor();$('chartRows').lastElementChild.querySelector('input,select')?.focus();
+ }
+ if('chartRemove'in a&&chartDomain&&chartDomain!=='Vitals'){chartDraft.splice(+a.chartRemove,1);renderChartEditor();$('chartDialog').querySelector('[data-chart-add]')?.focus()}
+});
+
+syncChart();
+function renderAll(){renderReview();renderHistory();renderOptional('ros','Review of systems');renderExam();renderPlans();persist()}
+function noteContent(){
+ const sub=(title,content)=>content.trim()?`<div class="soap-subsection"><h4>${esc(title)}</h4><div class="reviewtext">${content}</div></div>`:'';
+ const group=(title,content)=>content?`<section class="soap-group"><h3>${esc(title)}</h3>${content}</section>`:'';
+ const findings=(keys,values)=>keys.map(k=>`<strong>${esc(k)}:</strong> ${richHTML(values[k])}`).join('\n');
+ const subjective=sub('Chief complaints',esc(d.complaints.join('\n')))+sub('History of present illness',richHTML(d.hpi))+sub('Relevant clinical history',historyHTML())+sub('Review of systems',findings(rosFindings(),d.ros));
+ const objective=sub('Vitals (current encounter)',esc(noteVitalsText(currentVitals())))+sub('Physical examination',findings(examFindings(),d.exam));
+ const plans=d.plans.map((p,i)=>`<div class="soap-diagnosis"><strong>${i+1}. ${esc(p.name)}${p.code?' ('+esc(p.code)+')':''}</strong>${i===0?'<span class="primary">Primary</span>':''}<div class="reviewtext">${richHTML(p.text)}</div></div>`).join('');
+ return group('Subjective',subjective)+group('Objective',objective)+group('Assessment and plan',plans);
+}
+let editScroll=0;
+function updateEncounter(){ $('encounterStatus').textContent=d.closed?'Closed':'In progress';$('closeEncounter').hidden=!d.signed||d.closed; }
+function blockers(){return [...(!storageOK?['Draft could not be saved. Retry before signing.']:[]),...(!richText(d.hpi)?['History of present illness is missing.']:[]),...(!d.plans.length?['No encounter diagnosis selected.']:[])];}
+function warnings(){return [...['Medications','Allergies','History'].filter(k=>!d.review[k]).map(k=>(k==='History'?'Clinical history':k)+' not verified')];}
+function openSignature(){persist();const dialog=$('signDialog'), w=warnings(), b=blockers();dialog.innerHTML=`<h2 id="dialogTitle">Confirm note signature</h2><p class="muted">Eleanor Synthetic-Bennett · December 2, 2026</p>${b.length?`<div class="sign-block"><strong>Signing blocked</strong><ul>${b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}${w.length?`<div class="sign-warnings"><strong>Outstanding clinical review items (${w.length})</strong><ul>${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><p>You may return to documentation to address these items or proceed with signing.</p>`:'<p class="verified">All clinical review activities completed.</p>'}<p>By signing, you are finalizing this version of the clinical note. The signed note can no longer be directly edited.</p><p class="muted">The encounter will remain open.</p><div class="row" style="justify-content:flex-end;flex-wrap:wrap"><button id="signCancel">Return to documentation</button><button class="red" id="signCommit" ${b.length?'disabled':''}>${w.length?'Sign anyway':'Confirm signature'}</button></div>`;dialog.showModal();$('signCancel').onclick=()=>{dialog.close();showMode('edit');requestAnimationFrame(()=>window.scrollTo(0,editScroll))};$('signCommit').onclick=()=>{if(!persist()||blockers().length){dialog.close();openSignature();return}d.signature={signer:'Dr. Alex Morgan — Synthetic clinician',at:new Date().toISOString(),acknowledgedWarnings:warnings(),content:noteContent()};d.signed=true;if(!persist()){d.signed=false;d.signature=null;dialog.close();openSignature();return}dialog.close();closeRef();showMode('signed')};}
+$('closeEncounter').onclick=()=>{if(!d.signed||d.closed)return;const dialog=$('signDialog');dialog.innerHTML='<h2 id="dialogTitle">Close this encounter?</h2><p>Confirm that the remaining visit activities have been completed.</p><p class="muted">The signed note will remain unchanged.</p><div class="row" style="justify-content:flex-end"><button id="closeCancel">Cancel</button><button class="red" id="closeCommit">Close encounter</button></div>';dialog.showModal();$('closeCancel').onclick=()=>dialog.close();$('closeCommit').onclick=()=>{d.closed=true;if(!persist()){d.closed=false;updateEncounter();dialog.querySelector("p").textContent="Unable to save closure. Please retry.";return}dialog.close();showMode('signed')}};
+function showMode(m){if(d.signed)m='signed';if(m!=='edit'){closeComplaint();closeDx();}mode=m;$('editArea').hidden=m!=='edit';$('reviewArea').hidden=m==='edit';$('preview').hidden=m!=='edit';$('returnEdit').hidden=m==='edit'||m==='signed';updateEncounter();if(m==='edit'){resizeEditorsSafe();return}let b=blockers();$('reviewArea').innerHTML=`<section class="section"><h2>${m==='signed'?'Signed clinical note':m==='preview'?'Preview clinical note':'Review clinical note'}</h2><p class="muted">${m==='signed'?'Simulated signature · Encounter '+(d.closed?'closed.':'remains in progress.'):m==='preview'?'Read-only preview of the current draft. No signature or validation is required.':'Review the exact narrative that will be signed. Signing does not finish the visit.'}</p>${m==='review'&&b.length?`<div class="notice">${b.map(esc).join(' ')}</div>`:''}</section>${(m==='signed'&&d.signature?d.signature.content:noteContent())||'<p class="muted">No documentation entered.</p>'}${m==='signed'&&d.signature?`<div class="signature-box"><strong>✓ Electronically signed (simulation)</strong><p>${esc(d.signature.signer)}</p><p>${esc(new Date(d.signature.at).toLocaleString())}</p></div>`:''}${m==='review'?'<div class="row" style="margin-top:15px"><div class="spacer"></div><button class="red" id="confirmSign">Sign note</button></div>':''}`;if(m==='review')$('confirmSign').onclick=openSignature;}
+
+function resizeEditorsSafe(){requestAnimationFrame(()=>document.querySelectorAll('.editor').forEach(grow))}
+function enterReadMode(m){if($('ccCustom')?.value.trim()){finishComplaint();$('ccCustom').scrollIntoView({block:'center'});return}editScroll=window.scrollY;closeRef();showMode(m);$('reviewArea').scrollIntoView({block:'start'})}
+$('signBottom').onclick=()=>enterReadMode('review');$('preview').onclick=()=>enterReadMode('preview');$('returnEdit').onclick=()=>{showMode('edit');requestAnimationFrame(()=>window.scrollTo(0,editScroll))};$('contextToggle').onclick=()=>{const h=$('scheduling').hidden=!$('scheduling').hidden;$('contextToggle').textContent=h?'Expand':'Collapse';$('contextToggle').setAttribute('aria-expanded',String(!h))};$('existingDx').onclick=()=>{const wasOpen=!$('problemChoices').hidden;closeDx();if(!wasOpen){$('problemChoices').hidden=false;renderExisting()}};$('newDx').onclick=()=>{const wasOpen=!$('dxForm').hidden;closeDx();if(wasOpen)return;$('dxForm').hidden=false;$('dxInput').value='';$('addLongitudinal').checked=false;$('dxHint').textContent='Encounter only.';renderDx();$('dxInput').focus()};$('cancelDx').onclick=closeDx;$('dxInput').oninput=()=>{dxSelected=null;renderDx()};$('dxResults').onclick=e=>{const b=e.target.closest('[data-dx-code]');if(b){dxSelected=dxCatalog.find(x=>x.code===b.dataset.dxCode);renderDx()}};$('addLongitudinal').onchange=()=>{$('dxHint').textContent=$('addLongitudinal').checked?'Also add to longitudinal Problem List.':'Encounter only.'};$('addDx').onclick=()=>{if(dxSelected){addProblem(dxSelected.name,dxSelected.code,$('addLongitudinal').checked);closeDx()}};$('reset').onclick=()=>{if(confirm('Reset the synthetic prototype and discard the local draft?')){try{localStorage.removeItem(key)}catch(e){}location.reload()}};
+function view(v){$('doc').hidden=false;document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view==='note'))}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset;if(a.view)view(a.view);if(a.ref){view('note');if(activeRef===a.ref&&b.closest('#review'))closeRef();else showRef(a.ref)}if(a.panelRef)showRef(a.panelRef);if(a.reviewed&&canUpdateChart()){d.review[a.reviewed]=!d.review[a.reviewed];persist();renderReview();showRef(a.reviewed)}if(mode!=='edit')return;if(a.expand){expanded[a.expand]=!expanded[a.expand];if(a.expand==='ros'){rosPicker='';rosPending=[]}if(a.expand==='history'){historyPicker=false;historyPending=[];renderHistory()}else if(a.expand==='exam'){examPicker='';examPending=[];renderExam()}else renderOptional(a.expand,{history:'Relevant clinical history',ros:'Review of systems'}[a.expand])}if(a.rosPicker){rosPicker=rosPicker===a.rosPicker?'':a.rosPicker;rosPending=rosPicker==='favorites'?[...d.favorites]:[];renderOptional('ros','Review of systems')}if('rosAll'in a||'rosNone'in a){if(rosPicker==='favorites'){rosPending='rosNone'in a?[]:[...systems]}else{d.visible='rosNone'in a?[]:systems.filter(s=>!d.favorites.includes(s));persist()}renderOptional('ros','Review of systems')}if('rosCancel'in a){rosPicker='';rosPending=[];renderOptional('ros','Review of systems')}if('rosCommit'in a){if(rosPicker==='favorites')d.favorites=[...rosPending];rosPicker='';rosPending=[];persist();renderOptional('ros','Review of systems')}if(a.examPicker){examPicker=examPicker===a.examPicker?'':a.examPicker;examPending=examPicker==='favorites'?[...d.examFavorites]:[];renderExam()}if('examAll'in a||'examNone'in a){if(examPicker==='favorites'){examPending='examNone'in a?[]:[...examAreas]}else{d.examVisible='examNone'in a?[]:examAreas.filter(s=>!d.examFavorites.includes(s));persist()}renderExam()}if('examCancel'in a){examPicker='';examPending=[];renderExam()}if('examCommit'in a){if(examPicker==='favorites')d.examFavorites=[...examPending];examPicker='';examPending=[];persist();renderExam()}if(a.problem)addProblem(a.problem);if('primary'in a){d.plans.unshift(d.plans.splice(+a.primary,1)[0]);persist();renderPlans()}if('remove'in a)requestPlanRemoval(+a.remove);});document.addEventListener('change',e=>{if(e.target.dataset.rosChoice&&mode==='edit'){const name=e.target.dataset.rosChoice;if(rosPicker==='favorites'){rosPending=e.target.checked?[...new Set([...rosPending,name])]:rosPending.filter(x=>x!==name)}else{d.visible=e.target.checked?[...new Set([...d.visible,name])]:d.visible.filter(x=>x!==name);persist();renderOptional('ros','Review of systems');[...document.querySelectorAll('[data-ros-choice]')].find(x=>x.dataset.rosChoice===name)?.focus({preventScroll:true})}}if(e.target.dataset.examChoice&&mode==='edit'){const name=e.target.dataset.examChoice;if(examPicker==='favorites'){examPending=e.target.checked?[...new Set([...examPending,name])]:examPending.filter(x=>x!==name)}else{d.examVisible=e.target.checked?[...new Set([...d.examVisible,name])]:d.examVisible.filter(x=>x!==name);persist();renderExam();[...document.querySelectorAll('[data-exam-choice]')].find(x=>x.dataset.examChoice===name)?.focus({preventScroll:true})}}});$('retrySave').onclick=persist;renderAll();showMode(mode);let resizePending=false;function resizeEditors(){if(resizePending)return;resizePending=true;requestAnimationFrame(()=>{resizePending=false;document.querySelectorAll('.editor').forEach(grow)})}window.addEventListener('resize',resizeEditors);let lastWidth=-1;new ResizeObserver(entries=>{const w=entries[0].contentRect.width;if(w!==lastWidth){lastWidth=w;resizeEditors()}}).observe(document.querySelector('.note'));document.addEventListener('click',resizeEditors);
+const jumpBar=document.querySelector('.jump'),stickyNote=document.querySelector('.note-sticky');
+const jumpLinks=[...jumpBar.querySelectorAll('a')];
+const jumpSections=jumpLinks.map(a=>$(a.hash.slice(1)));
+function updateJump(){jumpBar.hidden=mode!=='edit';if(jumpBar.hidden)return;const offset=stickyNote.getBoundingClientRect().bottom+12;let current=0;for(let i=0;i<jumpSections.length;i++){if(jumpSections[i].getBoundingClientRect().top<=offset)current=i;}if(window.scrollY>0&&window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-3)current=jumpSections.length-1;jumpLinks.forEach((a,i)=>{if(i===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});}
+function jumpTo(id){const section=$(id);if(!section||mode!=='edit')return;const top=section.getBoundingClientRect().top+window.scrollY-stickyNote.offsetHeight-8;window.scrollTo({top:Math.max(0,top),behavior:'instant'});updateJump();}
+jumpLinks.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();jumpTo(a.hash.slice(1))}));
+let jumpQueued=false;function scheduleJump(){if(jumpQueued)return;jumpQueued=true;requestAnimationFrame(()=>{jumpQueued=false;updateJump()})}
+window.addEventListener('scroll',scheduleJump,{passive:true});window.addEventListener('resize',scheduleJump);new ResizeObserver(scheduleJump).observe(document.querySelector('.note'));new MutationObserver(scheduleJump).observe($('editArea'),{attributes:true,attributeFilter:['hidden']});document.addEventListener('click',scheduleJump);updateJump();
+
+function sampleDraft(){
+ const next=seed();
+ next.hpi='Patient presents for follow-up of hypertension, diabetes and hyperlipidemia, with intermittent frontal headaches over two weeks. Reports mild chest pressure with exertion that resolves with rest; no symptoms at the time of this synthetic visit. No syncope or associated nausea. Recent loss of employment and insurance has increased stress. Reports taking current medications as prescribed.';
+ next.complaints=['Headache','Chest discomfort','Chronic disease follow-up'];
+ next.includedHistory=chartSeed().History.filter(h=>['pmh-1','pmh-2','fh-2','sh-1'].includes(h.id)).map(h=>({...h}));
+ next.history='Recent loss of employment and insurance may affect access to medications and follow-up.';
+ next.ros={'Constitutional':'No fever or unintentional weight loss.','Cardiovascular':'Intermittent exertional chest pressure; no syncope.','Respiratory':'No dyspnea at rest.','Neurological':'Intermittent frontal headaches; no focal weakness reported.'};
+ next.exam={'General appearance':'Alert, conversant and comfortable at rest.','Cardiovascular':'Regular rate and rhythm.','Respiratory':'Clear to auscultation bilaterally.','Abdomen':'Soft and nontender.','Neurological':'Speech clear; no gross focal deficit observed.'};
+ next.plans=[
+ {name:'Chest pain, unspecified',code:'R07.9',text:'\u001eRICH:<p><strong>Assessment:</strong> Exertional chest pressure in a patient with cardiovascular risk factors.</p><p><strong>Plan:</strong> In this synthetic scenario, urgent emergency evaluation is arranged for possible cardiac ischemia. Document disposition and communication with the receiving team.</p>'},
+ {name:problems[4],code:'I10',text:'\u001eRICH:<p><strong>Assessment:</strong> Elevated blood pressure at intake.</p><p><strong>Plan:</strong> Review home readings and medication access after urgent evaluation. Arrange follow-up.</p>'},
+ {name:problems[3],code:'E11.9',text:'\u001eRICH:<p><strong>Assessment:</strong> Type 2 diabetes; medication adherence reported.</p><p><strong>Plan:</strong></p><ul><li>Review available laboratory results.</li><li>Assess medication affordability and access.</li><li>Arrange follow-up after acute concerns are addressed.</li></ul>'},
+ {name:problems[2],code:'E78.5',text:'Reviewed current lipid therapy and cardiovascular risk factors. Reassess at follow-up.'}];
+ next.review={Medications:true,Allergies:true,History:false};
+ return next;
+}
+$('loadSample').onclick=()=>{
+ const dialog=$('signDialog');
+ dialog.innerHTML='<h2 id="dialogTitle">Load sample documentation?</h2><p>This replaces the current local prototype encounter, including any signed note, with an editable synthetic sample. Your existing draft will be discarded.</p><p class="muted">No real patient records or SomaOS systems are affected.</p><div class="row" style="justify-content:flex-end"><button id="sampleCancel">Cancel</button><button class="red" id="sampleCommit">Load sample</button></div>';
+ dialog.showModal();$('sampleCancel').onclick=()=>dialog.close();$('sampleCommit').onclick=()=>{try{localStorage.setItem(key,JSON.stringify(sampleDraft()));}catch(e){dialog.querySelector('p').textContent='Unable to save the sample. Your current draft has not been replaced.';return}dialog.close();location.reload()};
+};
+</script></html>
+
